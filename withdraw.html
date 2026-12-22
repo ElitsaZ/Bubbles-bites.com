@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overeenkomst herroepen · Bubbles &amp; Bites</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2B2438">
+<link rel="icon" type="image/png" href="/assets/logo-header.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lora:wght@400;500&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/assets/logo-header.png" alt="Bubbles &amp; Bites"></a>
+  <nav class="main"><span class="langs"><button type="button" data-lang="nl" aria-label="Nederlands">NL</button><span style="opacity:.4">|</span><button type="button" data-lang="en" aria-label="English">EN</button></span></nav>
+</div></header>
+<section class="dark done"><div class="wrap">
+  <div class="eyebrow" data-t="eyebrow"></div>
+  <h1 id="title"></h1>
+  <div class="rule"></div>
+  <p id="intro" aria-live="polite"></p>
+  <form id="wForm" novalidate style="gap:32px;max-width:600px">
+    <label class="field"><span class="label" data-t="name"></span><input type="text" id="name" autocomplete="name" maxlength="60"></label>
+    <label class="field"><span class="label" data-t="email"></span><input type="email" id="email" autocomplete="email" maxlength="120"></label>
+    <label class="field"><span class="label" data-t="order"></span><input type="text" id="order" maxlength="14" placeholder="BB-260115-A1B2"></label>
+    <label class="field"><span class="label" data-t="scope"></span><select id="scope"><option value="all" data-t="all"></option><option value="bottle" data-t="bottle"></option></select></label>
+    <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div class="submit"><p class="msg hidden" id="msg" role="alert"></p><button class="btn" type="submit" data-t="next"></button><p class="hint" data-t="hint"></p></div>
+  </form>
+  <div id="check" class="hidden" style="display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+    <div class="found" id="recap"></div>
+    <p class="msg hidden" id="msg2" role="alert"></p>
+    <button class="btn" type="button" id="confirm" data-t="confirm"></button>
+    <button class="link" type="button" id="back" data-t="back"></button>
+  </div>
+</div></section>
+<footer><div class="wrap">
+  <img src="/assets/logo-footer.png" alt="Bubbles &amp; Bites">
+  <div class="legal"><a data-href="terms" data-t="footTerms"></a><a data-href="privacy" data-t="footPrivacy"></a><a href="/withdraw" data-t="footWithdraw"></a><a href="mailto:info@bubbles-bites.com">info@bubbles-bites.com</a></div>
+  <div class="fine" data-t="fine"></div>
+</div></footer>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const FOOT = {
+    nl: { footTerms: 'Algemene voorwaarden', footPrivacy: 'Privacybeleid', footWithdraw: 'Overeenkomst herroepen', fine: 'Geen 18, geen alcohol', termsHref: '/algemene-voorwaarden', privacyHref: '/privacybeleid' },
+    en: { footTerms: 'Terms and conditions', footPrivacy: 'Privacy policy', footWithdraw: 'Withdraw from contract', fine: 'No 18, no alcohol', termsHref: '/terms', privacyHref: '/privacy' }
+  };
+  let L; try { L = localStorage.getItem('bnb-lang'); } catch (e) {}
+  if (L !== 'nl' && L !== 'en') L = /^en/i.test(navigator.language || '') ? 'en' : 'nl';
+  const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const texts = () => ({ ...FOOT[L], ...T[L] });
+  function base() {
+    document.documentElement.lang = L;
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = texts()[e.dataset.t] || ''; });
+    document.querySelectorAll('[data-href]').forEach(e => { e.href = texts()[e.dataset.href + 'Href']; });
+    document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
+  }
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { L = b.dataset.lang; try { localStorage.setItem('bnb-lang', L); } catch (e) {} render(); }));
+  const T = {
+    nl: { eyebrow: 'Bedenktijd', title: 'Overeenkomst herroepen', intro: 'Je hebt 14 dagen bedenktijd vanaf de dag dat je je (eerste) box ontvangt. Vul je gegevens in; een reden is niet nodig.', name: 'Naam', email: 'E-mail', order: 'Bestelnummer', scope: 'Wat wil je herroepen?', all: 'De hele bestelling', bottle: 'Alleen de fles', next: 'Verder', hint: 'De hapjes zijn bederfelijk en kunnen na bezorging niet retour. De ongeopende fles wel. Je bestelnummer staat in je bevestigingsmail.', checkT: 'Klopt dit?', checkI: 'Met de knop hieronder herroep je je aankoop. Je krijgt direct een bevestiging per mail.', confirm: 'Herroeping bevestigen', back: 'Terug', doneT: 'Ontvangen.', doneI: 'We hebben je herroeping ontvangen en een bevestiging gemaild. Binnen 2 werkdagen hoor je van ons.', bad: 'Controleer je naam, e-mail en bestelnummer (bijvoorbeeld BB-260115-A1B2).', err: 'Versturen lukt nu niet. Mail je herroeping naar info@bubbles-bites.com, dan is het ook geregeld.' },
+    en: { eyebrow: 'Right of withdrawal', title: 'Withdraw from contract', intro: 'You have 14 days to withdraw, counted from the day you receive your (first) box. Fill in your details; you do not need to give a reason.', name: 'Name', email: 'Email', order: 'Order number', scope: 'What would you like to withdraw from?', all: 'The whole order', bottle: 'Only the bottle', next: 'Continue', hint: 'The bites are perishable and cannot be returned after delivery. The unopened bottle can. Your order number is in your confirmation email.', checkT: 'Is this correct?', checkI: 'With the button below you withdraw from your purchase. You get a confirmation by email straight away.', confirm: 'Confirm withdrawal', back: 'Back', doneT: 'Received.', doneI: 'We received your withdrawal and emailed you a confirmation. You will hear from us within 2 working days.', bad: 'Please check your name, email and order number (for example BB-260115-A1B2).', err: 'We cannot send this right now. Please email your withdrawal to info@bubbles-bites.com, that counts too.' }
+  };
+  let step = 'form';
+  const val = () => ({ name: $('name').value.trim(), email: $('email').value.trim(), order: $('order').value.trim().toUpperCase(), scope: $('scope').value, website: $('website').value, lang: L });
+  function render() {
+    base(); const t = T[L];
+    $('title').textContent = { form: t.title, check: t.checkT, done: t.doneT }[step]; $('intro').textContent = { form: t.intro, check: t.checkI, done: t.doneI }[step];
+    $('wForm').classList.toggle('hidden', step !== 'form'); $('check').classList.toggle('hidden', step !== 'check');
+    const v = val(); $('recap').textContent = [v.name, v.email, v.order, t[v.scope]].join(' · ');
+  }
+  const say = (id, k) => { $(id).textContent = k ? T[L][k] : ''; $(id).classList.toggle('hidden', !k); };
+  const o = new URLSearchParams(location.search).get('order'); if (o) $('order').value = o.slice(0, 14);
+  $('wForm').addEventListener('submit', e => {
+    e.preventDefault(); const v = val();
+    if (!v.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email) || !/^BB-\d{6}-[0-9A-F]{4}$/.test(v.order)) return say('msg', 'bad');
+    say('msg', ''); step = 'check'; render();
+  });
+  $('back').addEventListener('click', () => { say('msg2', ''); step = 'form'; render(); });
+  $('confirm').addEventListener('click', async () => {
+    $('confirm').disabled = true; say('msg2', '');
+    try { const r = await post('/api/withdraw', val()); if (!r.ok) throw r; step = 'done'; } catch (err) { say('msg2', 'err'); }
+    $('confirm').disabled = false; render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

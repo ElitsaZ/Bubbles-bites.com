@@ -3,7 +3,9 @@
 
 const crypto = require('crypto');
 const CONFIG = require('../lib/config.js');
-const { upsertContact, createDeal, mollie, siteUrl } = require('../lib/services.js');
+const { upsertContact, createDeal, updateDeal, mollie, siteUrl } = require('../lib/services.js');
+
+const { validCode, left, withinLimit } = require('../lib/voucher.js');
 
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max || 200);
 
@@ -36,10 +38,17 @@ module.exports = async (req, res) => {
     deliveryNotes: clean(b.deliveryNotes, 500),
     lang: b.lang === 'en' ? 'en' : 'nl'
   };
+  const friends = !!clean(b.voucher, 40);
+  if (friends) {
+    if (!validCode(b.voucher)) return res.status(400).json({ error: 'voucher', reason: 'invalid' });
+    if (!CONFIG.friendsOpen()) return res.status(409).json({ error: 'voucher', reason: 'closed' });
+    if (o.plan !== 'single') return res.status(400).json({ error: 'invalid', fields: ['plan'] });
+  }
+  const dates = friends ? CONFIG.friends.dates : CONFIG.availableDates();
   const problems = [];
-  if (!CONFIG.plans[o.plan]) problems.push('plan');
-  if (!CONFIG.alcoholFree[o.alcoholFree]) problems.push('alcoholFree');
-  if (!CONFIG.availableDates().includes(o.firstDelivery)) problems.push('firstDelivery');
+  if (!Object.prototype.hasOwnProperty.call(CONFIG.plans, o.plan)) problems.push('plan');
+  if (!Object.prototype.hasOwnProperty.call(CONFIG.alcoholFree, o.alcoholFree)) problems.push('alcoholFree');
+  if (!dates.includes(o.firstDelivery)) problems.push('firstDelivery');
   if (!o.firstName || !o.lastName) problems.push('name');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) problems.push('email');
   if (!/^\+\d{8,15}$/.test(o.phone)) problems.push('phone');
@@ -48,14 +57,17 @@ module.exports = async (req, res) => {
   if (!o.street || !o.city) problems.push('address');
   if (b.adult !== true) problems.push('adult');
   if (b.terms !== true) problems.push('terms');
+  if (o.allergies && b.allergyConsent !== true) problems.push('allergyConsent');
   if (problems.length) return res.status(400).json({ error: 'invalid', fields: problems });
 
-  const price = CONFIG.price(o.plan, o.alcoholFree, o.extraBites);
+  const price = CONFIG.price(o.plan, o.alcoholFree, o.extraBites, friends ? CONFIG.friendsPercent(o.alcoholFree) : 0);
   const plan = CONFIG.plans[o.plan];
   const order = orderNumber();
   const amount = price.firstBox.toFixed(2);
 
   try {
+    if (friends && (await left()) < 1) return res.status(409).json({ error: 'voucher', reason: 'full' });
+
     // ---- HubSpot: contact ----
     const contactId = await upsertContact({
       email: o.email,
@@ -73,7 +85,7 @@ module.exports = async (req, res) => {
 
     // ---- HubSpot: order deal ----
     const dealId = await createDeal({
-      dealname: order + ' · ' + plan.hubspot + ' · ' + o.firstName + ' ' + o.lastName,
+      dealname: order + ' · ' + plan.hubspot + ' · ' + o.firstName + ' ' + o.lastName + (friends ? ' · Friends offer' : ''),
       pipeline: CONFIG.hubspot.pipeline,
       dealstage: CONFIG.hubspot.stages.awaitingPayment,
       amount: price.packageValue.toFixed(2),
@@ -105,8 +117,17 @@ module.exports = async (req, res) => {
       customerId: customer.id,
       sequenceType: recurring ? 'first' : 'oneoff',
       locale: o.lang === 'en' ? 'en_US' : 'nl_NL',
-      metadata: { order, dealId, contactId, plan: o.plan, firstDelivery: o.firstDelivery }
+      ...(friends ? { method: 'ideal' } : {}), // unfinished iDEAL payments expire quickly, so a place is not blocked for long
+      metadata: {
+        order, dealId, contactId, plan: o.plan, firstDelivery: o.firstDelivery,
+        name: o.firstName, email: o.email, lang: o.lang, af: o.alcoholFree, bites: o.extraBites, ...(friends ? { voucher: 'friends' } : {})
+      }
     });
+    if (friends && !(await withinLimit())) {
+      await mollie.cancelPayment(payment.id).catch(() => {}); // the customer never sees this payment link
+      await updateDeal(dealId, { dealstage: CONFIG.hubspot.stages.canceled, payment_status: 'Canceled' }).catch(() => {});
+      return res.status(409).json({ error: 'voucher', reason: 'unavailable' });
+    }
 
     res.status(200).json({
       order,

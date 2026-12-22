@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Je volgende box · Bubbles &amp; Bites</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2B2438">
+<link rel="icon" type="image/png" href="/assets/logo-header.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lora:wght@400;500&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/assets/logo-header.png" alt="Bubbles &amp; Bites"></a>
+  <nav class="main"><span class="langs"><button type="button" data-lang="nl" aria-label="Nederlands">NL</button><span style="opacity:.4">|</span><button type="button" data-lang="en" aria-label="English">EN</button></span></nav>
+</div></header>
+<section class="dark done"><div class="wrap">
+  <div class="eyebrow" data-t="eyebrow"></div>
+  <h1 id="title"></h1>
+  <div class="rule"></div>
+  <p id="intro" aria-live="polite"></p>
+  <form id="boxForm" class="hidden" novalidate style="gap:36px">
+    <div class="rows" id="af"></div>
+    <label class="choice row" id="bitesRow"><input type="checkbox" id="bites"><span class="name" data-t="bites"></span><span class="price" id="bitesPrice"></span></label>
+    <label class="choice row" id="pauseRow"><input type="checkbox" id="pause"><span class="name" data-t="pause"></span></label>
+    <p id="amount"></p>
+    <div class="submit"><p class="msg hidden" id="msg" role="alert"></p><button class="btn" type="submit" id="save" data-t="save"></button><p class="hint" id="deadline"></p></div>
+  </form>
+</div></section>
+<footer><div class="wrap">
+  <img src="/assets/logo-footer.png" alt="Bubbles &amp; Bites">
+  <div class="legal"><a data-href="terms" data-t="footTerms"></a><a data-href="privacy" data-t="footPrivacy"></a><a href="/withdraw" data-t="footWithdraw"></a><a href="mailto:info@bubbles-bites.com">info@bubbles-bites.com</a></div>
+  <div class="fine" data-t="fine"></div>
+</div></footer>
+<script src="/lib/config.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const FOOT = {
+    nl: { footTerms: 'Algemene voorwaarden', footPrivacy: 'Privacybeleid', footWithdraw: 'Overeenkomst herroepen', fine: 'Geen 18, geen alcohol', termsHref: '/algemene-voorwaarden', privacyHref: '/privacybeleid' },
+    en: { footTerms: 'Terms and conditions', footPrivacy: 'Privacy policy', footWithdraw: 'Withdraw from contract', fine: 'No 18, no alcohol', termsHref: '/terms', privacyHref: '/privacy' }
+  };
+  let L; try { L = localStorage.getItem('bnb-lang'); } catch (e) {}
+  if (L !== 'nl' && L !== 'en') L = /^en/i.test(navigator.language || '') ? 'en' : 'nl';
+  const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const texts = () => ({ ...FOOT[L], ...T[L] });
+  function base() {
+    document.documentElement.lang = L;
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = texts()[e.dataset.t] || ''; });
+    document.querySelectorAll('[data-href]').forEach(e => { e.href = texts()[e.dataset.href + 'Href']; });
+    document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
+  }
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { L = b.dataset.lang; try { localStorage.setItem('bnb-lang', L); } catch (e) {} render(); }));
+  const C = window.BNB_CONFIG;
+  const T = {
+    nl: { eyebrow: 'Je volgende box', loading: 'Even kijken…', title: 'Jouw box,\u00a0jouw keuze.', intro: 'Box {b} van {n}, bij jou op {d}.', none: 'Gewoon de bubbels', replace: 'Alcoholvrije fles in plaats van de bubbels', extra: 'Een alcoholvrije fles erbij', bites: 'Hapjes voor vier in plaats van twee', pause: 'Deze maand pauzeren', save: 'Bewaren',
+      amount: 'We schrijven {p} af op {c}.', free: 'Deze box is gratis. Er wordt niets afgeschreven.', paused: 'Je slaat deze maand over. Er wordt niets afgeschreven.', deadline: 'Wijzigen kan tot en met {d}, 23.59 uur. Je keuze geldt ook voor je volgende boxen.', noPause: 'Je hebt alle pauzes van je pakket gebruikt.',
+      closed: 'Wijzigen kan niet meer voor deze box. Vragen? Mail ons op info@bubbles-bites.com.', saved: 'Bewaard. We sturen je een bevestiging per mail.', paidT: 'Dank je wel.', paid: 'Zodra je betaling binnen is, staat je box weer op de planning.', link: 'Deze link werkt niet (meer). Gebruik de link uit je laatste mail, of mail ons op info@bubbles-bites.com.', err: 'Er ging iets mis. Probeer het nog een keer, of mail ons op info@bubbles-bites.com.', oops: 'Hm, dat lukt niet.', loc: 'nl-NL' },
+    en: { eyebrow: 'Your next box', loading: 'One moment…', title: 'Your box, your\u00a0choice.', intro: 'Box {b} of {n}, with you on {d}.', none: 'Just the bubbly', replace: 'An alcohol-free bottle instead of the bubbly', extra: 'Add an alcohol-free bottle', bites: 'Bites for four instead of two', pause: 'Pause this month', save: 'Save',
+      amount: 'We collect {p} on {c}.', free: 'This box is free. Nothing will be charged.', paused: 'You skip this month. Nothing will be charged.', deadline: 'You can change this until {d}, 23:59. Your choice also applies to your next boxes.', noPause: 'You have used all pauses in your package.',
+      closed: 'This box can no longer be changed. Questions? Email us at info@bubbles-bites.com.', saved: 'Saved. We will send you a confirmation by email.', paidT: 'Thank you.', paid: 'As soon as your payment arrives, your box is back on the schedule.', link: 'This link does not work (any more). Use the link in your latest email, or write to info@bubbles-bites.com.', err: 'Something went wrong. Please try again, or email us at info@bubbles-bites.com.', oops: 'That did not work.', loc: 'en-IE' }
+  };
+  const q = new URLSearchParams(location.search), token = q.get('t');
+  let B = null, state = q.get('paid') ? 'paid' : token ? 'loading' : 'link', note = '';
+  const money = n => new Intl.NumberFormat(T[L].loc, { style: 'currency', currency: 'EUR' }).format(n);
+  const day = d => new Intl.DateTimeFormat(T[L].loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(d + 'T12:00:00Z'));
+  const delta = n => (n > 0 ? '+ ' : '− ') + money(Math.abs(n));
+  function render() {
+    base(); const t = T[L];
+    $('boxForm').classList.toggle('hidden', state !== 'box');
+    if (state !== 'box') { $('title').textContent = state === 'paid' ? t.paidT : state === 'loading' ? t.loading : t.oops; $('intro').textContent = state === 'loading' ? '' : t[state]; return; }
+    $('title').textContent = t.title;
+    $('intro').textContent = t.intro.replace('{b}', B.box).replace('{n}', B.boxes).replace('{d}', day(B.delivery));
+    $('af').innerHTML = Object.keys(C.alcoholFree).map(k => '<label class="choice row' + (B.alcoholFree === k ? ' on' : '') + '"><input type="radio" name="af" value="' + k + '"' + (B.alcoholFree === k ? ' checked' : '') + '><span class="name">' + t[k] + '</span><span class="price">' + (C.alcoholFree[k].delta ? delta(C.alcoholFree[k].delta) : '') + '</span></label>').join('');
+    $('bites').checked = B.extraBites; $('bitesRow').classList.toggle('on', B.extraBites); $('bitesPrice').textContent = delta(C.extraBites);
+    $('pause').checked = B.pause; $('pauseRow').classList.toggle('on', B.pause); $('pauseRow').classList.toggle('hidden', !B.canPause);
+    const p = C.price(B.plan, B.alcoholFree, B.extraBites), n = B.free ? p.freeBox : p.nextBox;
+    $('amount').textContent = B.pause ? t.paused : n > 0 ? t.amount.replace('{p}', money(n)).replace('{c}', day(B.charge)) : t.free;
+    $('deadline').textContent = B.open ? t.deadline.replace('{d}', day(B.deadline)) + (B.canPause ? '' : ' ' + t.noPause) : t.closed;
+    $('save').classList.toggle('hidden', !B.open);
+    document.querySelectorAll('#boxForm input').forEach(i => { i.disabled = !B.open; });
+    $('msg').textContent = note ? t[note] : ''; $('msg').classList.toggle('hidden', !note); $('msg').style.color = note === 'saved' ? '#FAF6EE' : '';
+  }
+  $('boxForm').addEventListener('change', e => {
+    note = '';
+    if (e.target.name === 'af') B.alcoholFree = e.target.value;
+    if (e.target.id === 'bites') B.extraBites = e.target.checked;
+    if (e.target.id === 'pause') B.pause = e.target.checked;
+    render();
+  });
+  $('boxForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('save').disabled = true;
+    try {
+      const r = await post('/api/box', { t: token, alcoholFree: B.alcoholFree, extraBites: B.extraBites, pause: B.pause });
+      if (r.ok) { B = await r.json(); note = 'saved'; }
+      else if (r.status === 410 || r.status === 400) state = 'link';
+      else { note = 'err'; if (r.status === 409) { B.open = false; note = ''; } }
+    } catch (err) { note = 'err'; }
+    $('save').disabled = false; render();
+  });
+  render();
+  if (state === 'loading') fetch('/api/box?t=' + encodeURIComponent(token)).then(async r => {
+    if (r.ok) { B = await r.json(); state = 'box'; } else state = r.status >= 500 ? 'err' : 'link';
+  }).catch(() => { state = 'err'; }).then(render);
+})();
+</script>
+</body>
+</html>

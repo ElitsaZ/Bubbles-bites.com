@@ -147,7 +147,14 @@
 
         <fieldset>
           <legend><span class="eyebrow" data-t="s1eyebrow"></span><h2 data-t="s1title"></h2></legend>
+          <div class="found hidden" id="voucherOn" aria-live="polite"></div>
           <div class="plans" id="plans"></div>
+          <button type="button" class="link" id="voucherBtn" style="align-self:flex-start" data-t="voucherBtn"></button>
+          <div class="field hidden" id="voucherField">
+            <label class="label" for="voucherCode" data-t="voucherLabel"></label>
+            <div style="display:flex;gap:18px;align-items:flex-end"><input type="text" id="voucherCode" maxlength="40" autocomplete="off" autocapitalize="characters"><button type="button" class="link" id="voucherApply" data-t="voucherApply"></button></div>
+          </div>
+          <p class="msg hidden" id="voucherMsg" aria-live="polite"></p>
         </fieldset>
 
         <fieldset>
@@ -163,11 +170,12 @@
           <p class="hint" data-t="allergyHint"></p>
           <div class="chips" id="allergyChips"></div>
           <div class="field"><input type="text" id="allergyOther" maxlength="300" data-ph="allergyOther"></div>
+          <label class="tick hidden" id="allergyConsentRow"><input type="checkbox" id="allergyConsent"><span data-t="allergyConsent"></span></label>
         </fieldset>
 
         <fieldset>
           <legend><span class="eyebrow" data-t="s3eyebrow"></span><h2 data-t="s3title"></h2></legend>
-          <p class="hint" data-t="dateHint"></p>
+          <p class="hint" id="dateHint"></p>
           <div class="dates" id="dates"></div>
           <p class="msg hidden" id="dateMsg"></p>
         </fieldset>
@@ -249,6 +257,7 @@
     <div class="legal">
       <a data-href="terms" data-t="footTerms"></a>
       <a data-href="privacy" data-t="footPrivacy"></a>
+      <a href="/withdraw" data-t="footWithdraw"></a>
       <a href="mailto:info@bubbles-bites.com">info@bubbles-bites.com</a>
     </div>
     <div class="fine" data-t="footFine"></div>
@@ -288,8 +297,14 @@
       pickAddition: 'Kies je toevoeging:',
       notes: 'Opmerking voor de bezorging', notesPh: 'Bijvoorbeeld: bel twee keer, of de achterdeur',
       dob: 'Geboortedatum', yyyy: 'JJJJ', dobHint: 'Onze boxen bevatten alcohol, dus we controleren je leeftijd. We bewaren je geboortedatum niet.',
-      terms: 'Ik ga akkoord met de <a href="/algemene-voorwaarden" target="_blank" style="border-bottom:1px solid #B08D57">algemene voorwaarden</a> en het <a href="/privacybeleid" target="_blank" style="border-bottom:1px solid #B08D57">privacybeleid</a>, en ik geef toestemming om mijn allergie-informatie te gebruiken voor het samenstellen van mijn box.',
-      pay: 'Naar betalen', payHint: 'Je betaalt nu alleen je eerste box. Bij een pakket worden de volgende boxen automatisch afgeschreven; je krijgt altijd eerst een mail.',
+      terms: 'Ik ga akkoord met de <a href="/algemene-voorwaarden" target="_blank" style="border-bottom:1px solid #B08D57">algemene voorwaarden</a> en het <a href="/privacybeleid" target="_blank" style="border-bottom:1px solid #B08D57">privacybeleid</a>.',
+      allergyConsent: 'Ik geef toestemming om mijn allergie-informatie te bewaren en te gebruiken, ook door onze cateraar, om mijn box samen te stellen. Ik kan dit altijd intrekken via info@bubbles-bites.com.',
+      voucherBtn: 'Vouchercode invullen', voucherLabel: 'Vouchercode', voucherApply: 'Gebruiken', voucherLine: 'Voucher',
+      voucherOn: '<b>Je voucher is geactiveerd.</b><br>Speciaal voor vrienden: nog {n} van {m} boxen beschikbaar. Bestel uiterlijk {d}.',
+      voucherDates: 'Voor deze speciale editie bezorgen we op 28, 29 en 30 december, tussen 9.00 en 17.00.',
+      voucherErr: { invalid: 'Deze code kennen we niet. Controleer hem even.', closed: 'Deze actie is afgelopen.', full: 'Alle boxen van deze actie zijn vergeven.', unavailable: 'De code controleren lukt nu even niet. Probeer het zo nog eens.' },
+      footWithdraw: 'Overeenkomst herroepen',
+      pay: 'Bestellen en betalen', payHint: 'Je betaalt nu alleen je eerste box. Bij een pakket worden de volgende boxen automatisch afgeschreven; je krijgt altijd eerst een mail.',
       sumEyebrow: 'Je bestelling', today: 'Vandaag', firstDelivery: 'Eerste bezorging', pickDate: 'Nog kiezen',
       perBox: 'per box', box: 'Box', alcoholFree: 'Alcoholvrij', biteslabel: 'Hapjes voor vier',
       nextSingle: 'Eenmalige bestelling. Er is niets op te zeggen.',
@@ -305,7 +320,7 @@
         plan: 'Kies een box.', date: 'Kies je eerste bezorgdag.', name: 'Vul je voor- en achternaam in.', email: 'Vul een geldig e-mailadres in.',
         phone: 'Vul een geldig telefoonnummer in.', postcode: 'Vul een geldige postcode in, bijvoorbeeld 2011 AB.', houseNumber: 'Vul je huisnummer in.',
         address: 'Vul je straat en plaats in.', outside: 'We bezorgen nog niet op deze postcode.', dob: 'Vul een geldige geboortedatum in.',
-        under18: 'Je moet 18 jaar of ouder zijn om te bestellen.', terms: 'Ga akkoord met de voorwaarden om verder te gaan.',
+        under18: 'Je moet 18 jaar of ouder zijn om te bestellen.', terms: 'Ga akkoord met de voorwaarden om verder te gaan.', allergyConsent: 'Geef toestemming voor het gebruik van je allergie-informatie, of haal de allergieën weg.',
         server: 'Er ging iets mis bij het starten van de betaling. Probeer het nog een keer, of mail ons op info@bubbles-bites.com.'
       },
       sending: 'Even geduld…',
@@ -342,8 +357,14 @@
       pickAddition: 'Choose your addition:',
       notes: 'Note for delivery', notesPh: 'For example: ring twice, or use the back door',
       dob: 'Date of birth', yyyy: 'YYYY', dobHint: 'Our boxes contain alcohol, so we check your age. We don’t store your date of birth.',
-      terms: 'I agree to the <a href="/terms" target="_blank" style="border-bottom:1px solid #B08D57">terms and conditions</a> and the <a href="/privacy" target="_blank" style="border-bottom:1px solid #B08D57">privacy policy</a>, and I agree that my allergy information is used to put together my box.',
-      pay: 'Continue to payment', payHint: 'You only pay for your first box now. With a package, the next boxes are collected automatically; we always email you first.',
+      terms: 'I agree to the <a href="/terms" target="_blank" style="border-bottom:1px solid #B08D57">terms and conditions</a> and the <a href="/privacy" target="_blank" style="border-bottom:1px solid #B08D57">privacy policy</a>.',
+      allergyConsent: 'I agree that my allergy information is stored and used, also by our caterer, to put together my box. I can withdraw this at any time via info@bubbles-bites.com.',
+      voucherBtn: 'Enter a voucher code', voucherLabel: 'Voucher code', voucherApply: 'Apply', voucherLine: 'Voucher',
+      voucherOn: '<b>Your voucher is active.</b><br>Especially for friends: {n} of {m} boxes still available. Order by {d}.',
+      voucherDates: 'For this special edition we deliver on 28, 29 and 30 December, between 9.00 and 17.00.',
+      voucherErr: { invalid: 'We don’t recognise this code. Please check it.', closed: 'This offer has ended.', full: 'All boxes in this offer are taken.', unavailable: 'We can’t check the code right now. Please try again in a moment.' },
+      footWithdraw: 'Withdraw from contract',
+      pay: 'Order and pay', payHint: 'You only pay for your first box now. With a package, the next boxes are collected automatically; we always email you first.',
       sumEyebrow: 'Your order', today: 'Today', firstDelivery: 'First delivery', pickDate: 'Still to choose',
       perBox: 'per box', box: 'Box', alcoholFree: 'Alcohol-free', biteslabel: 'Bites for four',
       nextSingle: 'A one-time order. Nothing to cancel.',
@@ -359,7 +380,7 @@
         plan: 'Choose a box.', date: 'Choose your first delivery day.', name: 'Fill in your first and last name.', email: 'Fill in a valid email address.',
         phone: 'Fill in a valid phone number.', postcode: 'Fill in a valid postcode, for example 2011 AB.', houseNumber: 'Fill in your house number.',
         address: 'Fill in your street and town.', outside: 'We don’t deliver to this postcode yet.', dob: 'Fill in a valid date of birth.',
-        under18: 'You must be 18 or older to order.', terms: 'Please agree to the terms to continue.',
+        under18: 'You must be 18 or older to order.', terms: 'Please agree to the terms to continue.', allergyConsent: 'Please agree to the use of your allergy information, or remove the allergies.',
         server: 'Something went wrong starting the payment. Please try again, or email us at info@bubbles-bites.com.'
       },
       sending: 'One moment…',
@@ -383,7 +404,8 @@
   const dateLabel = iso => new Intl.DateTimeFormat(t().locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
 
   // ---------- State ----------
-  const S = { plan: 'three', af: 'none', bites: false, allergies: [], date: '', addrSource: '', manual: false, lookupKey: '' };
+  const S = { plan: 'three', af: 'none', bites: false, allergies: [], date: '', addrSource: '', manual: false, lookupKey: '', voucher: '', left: 0 };
+  const percent = () => S.voucher ? C.friendsPercent(S.af) : 0;
   const PHONE_CODES = [['+31', 'NL'], ['+32', 'BE'], ['+49', 'DE'], ['+44', 'UK'], ['+33', 'FR'], ['+359', 'BG'], ['+34', 'ES'], ['+39', 'IT'], ['+48', 'PL'], ['+351', 'PT'], ['+353', 'IE'], ['+41', 'CH'], ['+43', 'AT'], ['+46', 'SE'], ['+45', 'DK'], ['+47', 'NO'], ['+30', 'GR'], ['+40', 'RO'], ['+1', 'US/CA']];
 
   function render() {
@@ -394,12 +416,12 @@
     document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t()[el.dataset.ph]; });
     document.querySelectorAll('[data-href]').forEach(el => { el.href = t()[el.dataset.href + 'Href']; });
     document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
-    renderPlans(); renderAf(); renderAllergies(); renderDates(); renderSummary();
+    renderPlans(); renderAf(); renderAllergies(); renderDates(); renderVoucher(); renderSummary();
     $('bitesPrice').textContent = delta(C.extraBites);
   }
 
   function renderPlans() {
-    $('plans').innerHTML = Object.keys(C.plans).map(k => {
+    $('plans').innerHTML = Object.keys(C.plans).filter(k => !S.voucher || k === 'single').map(k => {
       const [name, note] = t().plans[k];
       return '<label class="choice' + (S.plan === k ? ' on' : '') + '">' +
         '<input type="radio" name="plan" value="' + k + '"' + (S.plan === k ? ' checked' : '') + '>' +
@@ -424,8 +446,33 @@
       '<label class="chip' + (S.allergies.includes(k) ? ' on' : '') + '"><input type="checkbox" value="' + k + '"' + (S.allergies.includes(k) ? ' checked' : '') + '>' + a[k] + '</label>'
     ).join('');
   }
+  function renderVoucher() {
+    $('voucherOn').classList.toggle('hidden', !S.voucher);
+    if (S.voucher) $('voucherOn').innerHTML = t().voucherOn.replace('{n}', S.left).replace('{m}', C.friends.limit).replace('{d}', dateLabel(C.friends.lastOrderDay));
+    $('voucherBtn').classList.toggle('hidden', !!S.voucher);
+    if (S.voucher) $('voucherField').classList.add('hidden');
+    $('dateHint').textContent = S.voucher ? t().voucherDates : t().dateHint;
+  }
+  async function applyVoucher(code) {
+    const say = k => { const m = $('voucherMsg'); m.textContent = k ? t().voucherErr[k] || t().voucherErr.unavailable : ''; m.classList.toggle('hidden', !k); };
+    say('');
+    if (!code.trim()) return;
+    let v = {};
+    try { v = await (await fetch('/api/voucher', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) })).json(); } catch (e) {}
+    if (v.status !== 'ok') return say(v.status || 'unavailable');
+    S.voucher = code.trim(); S.left = v.left; S.plan = 'single'; S.date = '';
+    render();
+  }
+  $('voucherBtn').addEventListener('click', () => { $('voucherField').classList.toggle('hidden'); $('voucherCode').focus(); });
+  $('voucherApply').addEventListener('click', () => applyVoucher($('voucherCode').value));
+  $('voucherCode').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyVoucher(e.target.value); } });
+
+  const hasAllergy = () => S.allergies.length > 0 || !!$('allergyOther').value.trim();
+  const renderConsent = () => $('allergyConsentRow').classList.toggle('hidden', !hasAllergy());
+  $('allergyOther').addEventListener('input', renderConsent);
+
   function renderDates() {
-    const list = C.availableDates();
+    const list = S.voucher ? C.friends.dates : C.availableDates();
     if (S.date && !list.includes(S.date)) S.date = '';
     $('dates').innerHTML = list.map(d => {
       const parts = dateLabel(d).split(' ');
@@ -435,16 +482,17 @@
     }).join('');
   }
   function renderSummary() {
-    const p = C.price(S.plan, S.af, S.bites);
+    const p = C.price(S.plan, S.af, S.bites, percent());
     const plan = C.plans[S.plan];
     $('sumPlan').textContent = t().plans[S.plan][0];
     const lines = [[t().box, money(plan.price)]];
     if (S.af !== 'none') lines.push([t().alcoholFree, delta(C.alcoholFree[S.af].delta)]);
     if (S.bites) lines.push([t().biteslabel, delta(C.extraBites)]);
+    if (p.discount) lines.push([t().voucherLine + ' (' + percent() + '%)', delta(-p.discount)]);
     lines.push([t().firstDelivery, S.date ? dateLabel(S.date) : t().pickDate]);
     $('sumLines').innerHTML = lines.map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('');
     $('sumTotal').textContent = money(p.firstBox);
-    $('sumNext').textContent = S.plan === 'single' ? t().nextSingle : t()[S.plan === 'three' ? 'nextThree' : 'nextYearly'].replace('{p}', money(plan.price));
+    $('sumNext').textContent = S.plan === 'single' ? t().nextSingle : t()[S.plan === 'three' ? 'nextThree' : 'nextYearly'].replace('{p}', money(p.nextBox));
     $('payBtn').textContent = t().pay + ' · ' + money(p.firstBox);
   }
 
@@ -455,7 +503,7 @@
   $('allergyChips').addEventListener('change', e => {
     const k = e.target.value;
     S.allergies = e.target.checked ? [...S.allergies, k] : S.allergies.filter(x => x !== k);
-    renderAllergies();
+    renderAllergies(); renderConsent();
   });
   $('dates').addEventListener('change', e => { S.date = e.target.value; renderDates(); renderSummary(); $('dateMsg').classList.add('hidden'); });
   document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => { L = b.dataset.lang; store.set('bnb-lang', L); render(); if (S.addrSource) lookup(true); }));
@@ -562,7 +610,7 @@
     fd.append('q6_email', o.email); fd.append('q7_phoneNumber[full]', o.phone);
     fd.append('q4_address[addr_line1]', o.street); fd.append('q4_address[addr_line2]', o.houseNumber + (o.addition ? ' ' + o.addition : ''));
     fd.append('q4_address[city]', o.city); fd.append('q4_address[postal]', formatPostcode(o.postcode));
-    fd.append('q10_addressFound', o.addressSource); fd.append('q11_deliveryNotes', o.deliveryNotes);
+    fd.append('q10_addressFound', o.addressSource); fd.append('q11_deliveryNotes', (o.voucher ? '[Friends voucher] ' : '') + o.deliveryNotes);
     fd.append('q12_boxPlan', C.plans[o.plan].jotform);
     const [y, m, d] = o.firstDelivery.split('-');
     fd.append('q13_firstDelivery[month]', m); fd.append('q13_firstDelivery[day]', d); fd.append('q13_firstDelivery[year]', y);
@@ -596,6 +644,8 @@
     if (a < 18) return fail(E.under18, $('dobD'));
     if (!$('terms').checked) return fail(E.terms, $('terms'));
 
+    if (hasAllergy() && !$('allergyConsent').checked) return fail(E.allergyConsent, $('allergyConsentRow'));
+
     const allergyNames = S.allergies.map(k => T.en.allergies[k]);
     const other = $('allergyOther').value.trim();
     const o = {
@@ -605,7 +655,7 @@
       firstName: $('firstName').value.trim(), lastName: $('lastName').value.trim(), email: $('email').value.trim(), phone,
       postcode: pc, houseNumber: $('houseNumber').value, addition: $('addition').value.trim().toUpperCase(),
       street: $('street').value.trim(), city: $('city').value.trim(), addressSource: S.addrSource || 'manual',
-      deliveryNotes: $('notes').value.trim(), adult: true, terms: true, lang: L
+      deliveryNotes: $('notes').value.trim(), adult: true, terms: true, allergyConsent: $('allergyConsent').checked, voucher: S.voucher, lang: L
     };
 
     const btn = $('payBtn'); btn.disabled = true; btn.textContent = t().sending;
@@ -619,6 +669,7 @@
       Promise.race([sent, new Promise(r2 => setTimeout(r2, 2500))]).then(go, go);
     } catch (err) {
       btn.disabled = false; renderSummary();
+      if (err && err.error === 'voucher') { S.voucher = ''; S.date = ''; render(); return fail(t().voucherErr[err.reason] || E.server, $('plans')); }
       if (err && err.fields && err.fields.includes('firstDelivery')) { renderDates(); return fail(E.date, $('dates')); }
       fail(E.server);
     }
@@ -650,8 +701,9 @@
   }
 
   render();
-  const q = new URLSearchParams(location.search).get('order');
+  const params = new URLSearchParams(location.search), q = params.get('order');
   if (q) showDone(q);
+  else if (params.get('code')) applyVoucher(params.get('code'));
 })();
 </script>
 </body>
