@@ -109,6 +109,7 @@ module.exports = async (req, res) => {
       locale: o.lang === 'en' ? 'en_US' : 'nl_NL',
       metadata: { contactId }
     });
+    const methods = await mollie.payMethods(o.plan === 'single' ? 'oneoff' : 'first', amount);
     const payment = await mollie.createPayment({
       amount: { currency: CONFIG.currency, value: amount },
       description: 'Bubbles & Bites ' + order,
@@ -117,7 +118,7 @@ module.exports = async (req, res) => {
       customerId: customer.id,
       sequenceType: recurring ? 'first' : 'oneoff',
       locale: o.lang === 'en' ? 'en_US' : 'nl_NL',
-      ...(friends ? { method: 'ideal' } : {}), // unfinished iDEAL payments expire quickly, so a place is not blocked for long
+      ...(methods ? { method: methods } : {}),
       metadata: {
         order, dealId, contactId, plan: o.plan, firstDelivery: o.firstDelivery,
         name: o.firstName, email: o.email, lang: o.lang, af: o.alcoholFree, bites: o.extraBites, ...(friends ? { voucher: 'friends' } : {})

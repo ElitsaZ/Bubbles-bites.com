@@ -222,6 +222,7 @@
         </fieldset>
 
         <div class="submit">
+          <p class="found" id="noReturn"></p>
           <p class="msg hidden" id="formMsg" role="alert"></p>
           <button type="submit" class="btn" id="payBtn"></button>
           <p class="hint" data-t="payHint"></p>
@@ -303,6 +304,9 @@
       voucherOn: '<b>Je voucher is geactiveerd.</b><br>Speciaal voor vrienden: nog {n} van {m} boxen beschikbaar. Bestel uiterlijk {d}.',
       voucherDates: 'Voor deze speciale editie bezorgen we op 28, 29 en 30 december, tussen 9.00 en 17.00.',
       voucherErr: { invalid: 'Deze code kennen we niet. Controleer hem even.', closed: 'Deze actie is afgelopen.', full: 'Alle boxen van deze actie zijn vergeven.', unavailable: 'De code controleren lukt nu even niet. Probeer het zo nog eens.' },
+      off: '{n}% korting',
+      noReturnSingle: 'Je box wordt vers voor je gemaakt. Daarom geldt er geen bedenktijd en kun je hem niet annuleren of retourneren. Klopt er iets niet? Dan lossen we het op.',
+      noReturnPack: 'Boxen worden vers gemaakt en kunnen niet retour. Je pakket kun je tot 14 dagen na je eerste box stoppen. Bezorgde boxen betaal je wel.',
       footWithdraw: 'Overeenkomst herroepen',
       pay: 'Bestellen en betalen', payHint: 'Je betaalt nu alleen je eerste box. Bij een pakket worden de volgende boxen automatisch afgeschreven; je krijgt altijd eerst een mail.',
       sumEyebrow: 'Je bestelling', today: 'Vandaag', firstDelivery: 'Eerste bezorging', pickDate: 'Nog kiezen',
@@ -363,6 +367,9 @@
       voucherOn: '<b>Your voucher is active.</b><br>Especially for friends: {n} of {m} boxes still available. Order by {d}.',
       voucherDates: 'For this special edition we deliver on 28, 29 and 30 December, between 9.00 and 17.00.',
       voucherErr: { invalid: 'We don’t recognise this code. Please check it.', closed: 'This offer has ended.', full: 'All boxes in this offer are taken.', unavailable: 'We can’t check the code right now. Please try again in a moment.' },
+      off: '{n}% off',
+      noReturnSingle: 'Your box is freshly made for you. That is why there is no withdrawal period, and it cannot be cancelled or returned. Something not right? We will fix it.',
+      noReturnPack: 'Boxes are freshly made and cannot be returned. You can stop your package until 14 days after your first box. Delivered boxes still need to be paid.',
       footWithdraw: 'Withdraw from contract',
       pay: 'Order and pay', payHint: 'You only pay for your first box now. With a package, the next boxes are collected automatically; we always email you first.',
       sumEyebrow: 'Your order', today: 'Today', firstDelivery: 'First delivery', pickDate: 'Still to choose',
@@ -436,7 +443,7 @@
       const d = C.alcoholFree[k].delta;
       return '<label class="choice row' + (S.af === k ? ' on' : '') + '">' +
         '<input type="radio" name="af" value="' + k + '"' + (S.af === k ? ' checked' : '') + '>' +
-        '<span class="name">' + t()['af_' + k] + '</span><span class="price">' + (d ? delta(d) : '') + '</span></label>';
+        '<span class="name">' + t()['af_' + k] + '</span><span class="price">' + (d ? delta(d) : '') + (S.voucher ? (d ? ' · ' : '') + t().off.replace('{n}', C.friendsPercent(k)) : '') + '</span></label>';
     }).join('');
     $('bitesRow').classList.toggle('on', S.bites);
   }
@@ -483,6 +490,7 @@
   }
   function renderSummary() {
     const p = C.price(S.plan, S.af, S.bites, percent());
+    $('noReturn').textContent = S.plan === 'single' ? t().noReturnSingle : t().noReturnPack;
     const plan = C.plans[S.plan];
     $('sumPlan').textContent = t().plans[S.plan][0];
     const lines = [[t().box, money(plan.price)]];
