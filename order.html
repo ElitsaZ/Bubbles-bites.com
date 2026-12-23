@@ -6,6 +6,10 @@
 <title>Bestel je box · Bubbles &amp; Bites</title>
 <meta name="description" content="Kies je box, je eerste bezorgdag en je extra's. Bezorgd in Haarlem, Haarlemmermeer en omgeving.">
 <meta name="robots" content="noindex">
+<meta property="og:site_name" content="Bubbles &amp; Bites">
+<meta property="og:title" content="Bubbles &amp; Bites · The art of the pause">
+<meta property="og:description" content="Bubbels, bijpassende hapjes en een playlist. Jij hoeft alleen nog te gaan zitten.">
+<meta property="og:image" content="https://www.bubbles-bites.com/assets/share-logo.png">
 <meta name="theme-color" content="#2B2438">
 <link rel="icon" type="image/png" href="/assets/logo-header.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -138,10 +142,11 @@
       <h1 data-t="title"></h1>
       <div class="rule"></div>
       <p class="intro" data-t="intro"></p>
+      <p class="hidden" id="friendsRegular" style="margin:8px 0 0"><a class="btn" href="/order" data-t="friendsRegular" style="display:inline-block;text-decoration:none"></a></p>
     </div>
   </section>
 
-  <section class="dark">
+  <section class="dark" id="formSection">
     <div class="wrap grid">
       <form id="orderForm" novalidate>
 
@@ -276,7 +281,7 @@
     nl: {
       navHow: 'Zo werkt het', navBox: 'De box', navFaq: 'Vragen',
       eyebrow: 'Bestellen', title: 'Jouw pauze,<br>in een box.',
-      intro: 'Kies je box, maak hem helemaal van jou en kies wanneer we hem komen brengen. Betalen doe je veilig via iDEAL.',
+      intro: 'Kies je box, maak hem helemaal van jou en kies wanneer we hem komen brengen. Je betaalt veilig met iDEAL, kaart of Apple Pay.',
       s1eyebrow: '01 · Je box', s1title: 'Welke box past bij jullie?',
       s2eyebrow: '02 · Maak hem van jou', s2title: 'Extra’s en allergieën',
       afLabel: 'Alcoholvrij',
@@ -304,6 +309,12 @@
       voucherOn: '<b>Je voucher is geactiveerd.</b><br>Speciaal voor vrienden: nog {n} van {m} boxen beschikbaar. Bestel uiterlijk {d}.',
       voucherDates: 'Voor deze speciale editie bezorgen we op 28, 29 en 30 december, tussen 9.00 en 17.00.',
       voucherErr: { invalid: 'Deze code kennen we niet. Controleer hem even.', closed: 'Deze actie is afgelopen.', full: 'Alle boxen van deze actie zijn vergeven.', unavailable: 'De code controleren lukt nu even niet. Probeer het zo nog eens.' },
+      friendsRegular: 'Naar de gewone boxen',
+      friends: {
+        eyebrow: 'Speciaal voor vrienden', title: 'Proost,<br>vriend.', intro: 'Voordat we in januari echt beginnen, proosten we graag eerst met jou. Kies je box, maak hem af met extra’s en zeg wanneer we langskomen. Je korting zit er al in.',
+        s1title: 'Jouw box', firstDelivery: 'Bezorging', s3title: 'Wanneer brengen we je box?',
+        states: { loading: ['Even kijken…', ''], invalid: ['Hm, deze link klopt niet.', 'Gebruik de link uit je uitnodiging, of vraag Elitsa of Pavel om een nieuwe.'], closed: ['Je bent net te laat.', 'De vriendenactie is afgelopen. Vanaf 15 januari bezorgen we onze gewone boxen.'], full: ['Ze zijn allemaal vergeven.', 'Alle vriendenboxen hebben een plekje gevonden. Vanaf 15 januari bezorgen we onze gewone boxen.'], unavailable: ['Dat lukt nu even niet.', 'Ververs de pagina over een minuutje, of mail ons op info@bubbles-bites.com.'] }
+      },
       off: '{n}% korting',
       noReturnSingle: 'Je box wordt vers voor je gemaakt. Daarom geldt er geen bedenktijd en kun je hem niet annuleren of retourneren. Klopt er iets niet? Laat het ons weten, dan zoeken we een oplossing, zoals een vervangende box.',
       noReturnPack: 'Boxen worden vers gemaakt en kunnen niet retour. Je pakket kun je tot 14 dagen na je eerste box stoppen. Bezorgde boxen betaal je wel.',
@@ -339,7 +350,7 @@
     en: {
       navHow: 'How it works', navBox: 'The box', navFaq: 'Questions',
       eyebrow: 'Order', title: 'Your pause,<br>in a box.',
-      intro: 'Choose your box, make it yours and pick the day we bring it. You pay safely with iDEAL.',
+      intro: 'Choose your box, make it yours and pick the day we bring it. You pay safely with iDEAL, card or Apple Pay.',
       s1eyebrow: '01 · Your box', s1title: 'Which box suits you?',
       s2eyebrow: '02 · Make it yours', s2title: 'Extras and allergies',
       afLabel: 'Alcohol-free',
@@ -367,6 +378,12 @@
       voucherOn: '<b>Your voucher is active.</b><br>Especially for friends: {n} of {m} boxes still available. Order by {d}.',
       voucherDates: 'For this special edition we deliver on 28, 29 and 30 December, between 9.00 and 17.00.',
       voucherErr: { invalid: 'We don’t recognise this code. Please check it.', closed: 'This offer has ended.', full: 'All boxes in this offer are taken.', unavailable: 'We can’t check the code right now. Please try again in a moment.' },
+      friendsRegular: 'See the regular boxes',
+      friends: {
+        eyebrow: 'Especially for friends', title: 'Cheers,<br>friend.', intro: 'Before we really start in January, we would love to raise a glass with you first. Choose your box, add your extras and tell us when to stop by. Your discount is already included.',
+        s1title: 'Your box', firstDelivery: 'Delivery', s3title: 'When shall we bring your box?',
+        states: { loading: ['One moment…', ''], invalid: ['This link isn’t quite right.', 'Please use the link from your invitation, or ask Elitsa or Pavel for a new one.'], closed: ['Just missed it.', 'The friends offer has ended. We deliver our regular boxes from 15 January.'], full: ['They are all taken.', 'Every friends box has found a home. We deliver our regular boxes from 15 January.'], unavailable: ['That did not work just now.', 'Please refresh the page in a minute, or email us at info@bubbles-bites.com.'] }
+      },
       off: '{n}% off',
       noReturnSingle: 'Your box is freshly made for you. That is why there is no withdrawal period, and it cannot be cancelled or returned. Something not right? Let us know, and we will find a solution, such as a replacement.',
       noReturnPack: 'Boxes are freshly made and cannot be returned. You can stop your package until 14 days after your first box. Delivered boxes still need to be paid.',
@@ -405,7 +422,15 @@
   const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   let L = store.get('bnb-lang');
   if (L !== 'nl' && L !== 'en') L = /^en/i.test(navigator.language || '') ? 'en' : 'nl';
-  const t = () => T[L];
+  // Friends page: /friends/<code>. Same form, own welcome, only the Single Box.
+  const path = /^\/friends(?:\/([^/]*))?\/?$/.exec(location.pathname);
+  const FRIENDS = !!path;
+  let friendsState = FRIENDS ? 'loading' : 'ok';
+  const t = () => {
+    if (!FRIENDS) return T[L];
+    const f = T[L].friends, off = friendsState === 'ok' ? {} : { title: f.states[friendsState][0], intro: f.states[friendsState][1] };
+    return { ...T[L], ...f, ...off };
+  };
   const money = n => new Intl.NumberFormat(t().locale, { style: 'currency', currency: 'EUR' }).format(n);
   const delta = n => (n > 0 ? '+ ' : '− ') + money(Math.abs(n));
   const dateLabel = iso => new Intl.DateTimeFormat(t().locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
@@ -423,6 +448,8 @@
     document.querySelectorAll('[data-ph]').forEach(el => { el.placeholder = t()[el.dataset.ph]; });
     document.querySelectorAll('[data-href]').forEach(el => { el.href = t()[el.dataset.href + 'Href']; });
     document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
+    $('formSection').classList.toggle('hidden', friendsState !== 'ok');
+    $('friendsRegular').classList.toggle('hidden', ['ok', 'loading', 'unavailable'].includes(friendsState));
     renderPlans(); renderAf(); renderAllergies(); renderDates(); renderVoucher(); renderSummary();
     $('bitesPrice').textContent = delta(C.extraBites);
   }
@@ -434,7 +461,7 @@
         '<input type="radio" name="plan" value="' + k + '"' + (S.plan === k ? ' checked' : '') + '>' +
         (k === 'yearly' ? '<span class="badge">' + t().free + '</span>' : '') +
         '<span class="name">' + name + '</span>' +
-        '<span class="price">' + money(C.plans[k].price) + ' ' + (k === 'single' ? '' : t().perBox) + '</span>' +
+        '<span class="price">' + (S.voucher ? '<s style="opacity:.55;font-weight:500">' + money(C.price(k, S.af, S.bites).nextBox) + '</s> ' + money(C.price(k, S.af, S.bites, percent()).firstBox) : money(C.plans[k].price) + ' ' + (k === 'single' ? '' : t().perBox)) + '</span>' +
         '<span class="note">' + note + '</span></label>';
     }).join('');
   }
@@ -466,7 +493,11 @@
     if (!code.trim()) return;
     let v = {};
     try { v = await (await fetch('/api/voucher', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) })).json(); } catch (e) {}
-    if (v.status !== 'ok') return say(v.status || 'unavailable');
+    if (v.status !== 'ok') {
+      if (FRIENDS) { friendsState = v.status || 'unavailable'; return render(); }
+      return say(v.status || 'unavailable');
+    }
+    friendsState = 'ok';
     S.voucher = code.trim(); S.left = v.left; S.plan = 'single'; S.date = '';
     render();
   }
@@ -506,8 +537,8 @@
 
   // ---------- Choices ----------
   $('plans').addEventListener('change', e => { S.plan = e.target.value; renderPlans(); renderSummary(); });
-  $('afRows').addEventListener('change', e => { S.af = e.target.value; renderAf(); renderSummary(); });
-  $('extraBites').addEventListener('change', e => { S.bites = e.target.checked; renderAf(); renderSummary(); });
+  $('afRows').addEventListener('change', e => { S.af = e.target.value; renderPlans(); renderAf(); renderSummary(); });
+  $('extraBites').addEventListener('change', e => { S.bites = e.target.checked; renderPlans(); renderAf(); renderSummary(); });
   $('allergyChips').addEventListener('change', e => {
     const k = e.target.value;
     S.allergies = e.target.checked ? [...S.allergies, k] : S.allergies.filter(x => x !== k);
@@ -671,12 +702,16 @@
       const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });
       const res = await r.json().catch(() => ({}));
       if (!r.ok || !res.checkoutUrl) throw res;
-      try { sessionStorage.setItem('bnb-order', JSON.stringify({ order: res.order, payment: res.paymentId, name: o.firstName })); } catch (err) {}
+      try { sessionStorage.setItem('bnb-order', JSON.stringify({ order: res.order, payment: res.paymentId, name: o.firstName, back: location.pathname + location.search })); } catch (err) {}
       const sent = sendToJotform(o, res);
       const go = () => { window.location.href = res.checkoutUrl; };
       Promise.race([sent, new Promise(r2 => setTimeout(r2, 2500))]).then(go, go);
     } catch (err) {
       btn.disabled = false; renderSummary();
+      if (err && err.error === 'voucher' && FRIENDS) {
+        if (err.reason === 'unavailable') return fail(t().voucherErr.unavailable);
+        friendsState = err.reason; S.voucher = ''; render(); return window.scrollTo(0, 0);
+      }
       if (err && err.error === 'voucher') { S.voucher = ''; S.date = ''; render(); return fail(t().voucherErr[err.reason] || E.server, $('plans')); }
       if (err && err.fields && err.fields.includes('firstDelivery')) { renderDates(); return fail(E.date, $('dates')); }
       fail(E.server);
@@ -693,6 +728,7 @@
       $('doneEyebrow').textContent = t().doneEyebrow + (order ? ' · ' + order : '');
       $('doneTitle').textContent = title; $('doneText').textContent = text;
       $('doneRetry').classList.toggle('hidden', !retry);
+      if (/^\/(order|friends)/.test(saved.back || '')) $('doneRetry').href = saved.back;
     };
     set(t().checking, t().checkingText);
     if (!saved.payment || saved.order !== orderParam) return set(t().openTitle, t().openText.replace('{o}', order));
@@ -711,6 +747,10 @@
   render();
   const params = new URLSearchParams(location.search), q = params.get('order');
   if (q) showDone(q);
+  else if (FRIENDS) {
+    let code = ''; try { code = decodeURIComponent(path[1] || ''); } catch (e) {}
+    if (code) applyVoucher(code); else { friendsState = 'invalid'; render(); }
+  }
   else if (params.get('code')) applyVoucher(params.get('code'));
 })();
 </script>
