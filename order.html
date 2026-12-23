@@ -42,6 +42,12 @@
   section.dark{background:var(--plum);color:var(--champ)}
   .hero .wrap{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(32px,4vw,48px);display:flex;flex-direction:column;gap:22px;max-width:1240px}
   h1{margin:0;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(52px,7vw,92px);line-height:1.02}
+  .friends-photo{width:100%;height:auto;aspect-ratio:1400/773;object-fit:cover;display:block;background:var(--plum2);margin-top:10px}
+  @media (min-width:961px){
+    .hero.with-photo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(40px,5vw,72px);align-items:start;align-content:center}
+    .hero.with-photo .wrap > *{grid-column:1}
+    .hero.with-photo .friends-photo{grid-column:2;grid-row:1 / span 5;align-self:center;margin-top:0}
+  }
   .rule{width:48px;height:1px;background:var(--gold)}
   .intro{margin:0;font-size:18px;line-height:1.7;max-width:560px}
 
@@ -136,12 +142,13 @@
 
 <!-- ORDER FORM -->
 <div id="orderView">
-  <section class="dark hero">
+  <section class="dark hero" id="hero">
     <div class="wrap">
       <div class="eyebrow" data-t="eyebrow"></div>
       <h1 data-t="title"></h1>
       <div class="rule"></div>
       <p class="intro" data-t="intro"></p>
+      <img class="friends-photo hidden" id="friendsPhoto" alt="" width="1400" height="773">
       <p class="hidden" id="friendsRegular" style="margin:8px 0 0"><a class="btn" href="/order" data-t="friendsRegular" style="display:inline-block;text-decoration:none"></a></p>
     </div>
   </section>
@@ -312,7 +319,7 @@
       voucherOn: '<b>Je vriendenkorting is geactiveerd.</b><br>Er is een beperkt aantal boxen beschikbaar. Bestel uiterlijk {d}.',
       voucherDates: 'Voor deze speciale editie bezorgen we op 28, 29 en 30 december.',
       voucherErr: { invalid: 'Deze code kennen we niet. Controleer hem even.', closed: 'Deze actie is afgelopen.', full: 'Alle boxen van deze actie zijn vergeven.', unavailable: 'De code controleren lukt nu even niet. Probeer het zo nog eens.' },
-      friendsRegular: 'Naar de gewone boxen',
+      friendsRegular: 'Naar de gewone boxen', photoAlt: 'Vier vrienden proosten lachend in de keuken',
       friends: {
         eyebrow: 'Speciaal voor vrienden', title: 'Eerst<br>met jou.', intro: 'De mooiste momenten deel je als eerste met de mensen die het dichtst bij je staan. Voordat we in januari echt beginnen, heffen we graag het glas met jou.<br><br>Kies je box, voeg je extra’s toe en zeg wanneer we langskomen. Wij doen de rest.',
         s1eyebrow: '01', s1title: 'Jouw box', firstDelivery: 'Bezorging', s3title: 'Wanneer brengen we je box?',
@@ -382,7 +389,7 @@
       voucherOn: '<b>Your friends discount is active.</b><br>A limited number of boxes is available. Order by {d}.',
       voucherDates: 'For this special edition we deliver on 28, 29 and 30 December.',
       voucherErr: { invalid: 'We don’t recognise this code. Please check it.', closed: 'This offer has ended.', full: 'All boxes in this offer are taken.', unavailable: 'We can’t check the code right now. Please try again in a moment.' },
-      friendsRegular: 'See the regular boxes',
+      friendsRegular: 'See the regular boxes', photoAlt: 'Four friends laughing and raising a glass in the kitchen',
       friends: {
         eyebrow: 'Especially for friends', title: 'First,<br>with you.', intro: 'The best moments are shared with the closest ones first. Before we really start in January, we would love to raise a glass with you.<br><br>Choose your box, add your extras and tell us when to stop by. We will take care of the rest.',
         s1eyebrow: '01', s1title: 'Your box', firstDelivery: 'Delivery', s3title: 'When shall we bring your box?',
@@ -453,6 +460,10 @@
     document.querySelectorAll('[data-href]').forEach(el => { el.href = t()[el.dataset.href + 'Href']; });
     document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
     $('formSection').classList.toggle('hidden', friendsState !== 'ok');
+    const photo = FRIENDS && ['ok', 'loading'].includes(friendsState);
+    $('hero').classList.toggle('with-photo', photo);
+    $('friendsPhoto').classList.toggle('hidden', !photo);
+    if (photo) { $('friendsPhoto').alt = t().photoAlt; if (!$('friendsPhoto').getAttribute('src')) $('friendsPhoto').src = '/assets/friends.jpg'; }
     $('friendsRegular').classList.toggle('hidden', ['ok', 'loading', 'unavailable'].includes(friendsState));
     renderPlans(); renderAf(); renderAllergies(); renderDates(); renderSlots(); renderVoucher(); renderSummary();
     $('bitesPrice').textContent = delta(C.extraBites);
