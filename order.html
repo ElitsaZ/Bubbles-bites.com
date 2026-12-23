@@ -343,7 +343,8 @@
       sending: 'Even geduld…',
       doneEyebrow: 'Je bestelling', checking: 'We controleren je betaling…', checkingText: 'Een moment, dit duurt meestal maar een paar seconden.',
       paidTitle: 'Dank je wel{n}.', paidText: 'Je betaling is gelukt. Je bestelnummer is {o}. We sturen je een bevestiging per mail, en op de dag zelf laten we je weten hoe laat we langskomen.',
-      openTitle: 'Bijna klaar.', openText: 'We hebben je betaling nog niet binnen. Zodra die rond is, krijg je een bevestiging per mail. Bestelnummer: {o}.',
+      slowText: 'Het duurt iets langer dan normaal. Laat deze pagina open, je hoeft niet opnieuw te betalen.',
+      openTitle: 'We wachten nog op je betaling.', openText: 'Heb je al betaald? Dan hoef je niets te doen en niet opnieuw te betalen. Zodra je betaling is bevestigd, krijg je een mail. Ben je gestopt voordat je betaalde? Dan kun je gewoon opnieuw bestellen. Bestelnummer: {o}.',
       failTitle: 'Dat ging niet goed.', failText: 'Je betaling is niet gelukt of geannuleerd, dus er is niets afgeschreven. Je kunt het gewoon opnieuw proberen.',
       retry: 'Opnieuw bestellen',
       footerLine: 'Vanavond, even pauze.', footTerms: 'Algemene voorwaarden', footPrivacy: 'Privacybeleid', footFine: 'Geen 18, geen alcohol · © 2026 Bubbles & Bites',
@@ -412,7 +413,8 @@
       sending: 'One moment…',
       doneEyebrow: 'Your order', checking: 'Checking your payment…', checkingText: 'One moment, this usually takes just a few seconds.',
       paidTitle: 'Thank you{n}.', paidText: 'Your payment went through. Your order number is {o}. We’ll email you a confirmation, and on the day itself we’ll let you know when to expect us.',
-      openTitle: 'Almost there.', openText: 'We haven’t received your payment yet. As soon as it’s complete, you’ll get a confirmation by email. Order number: {o}.',
+      slowText: 'This is taking a little longer than usual. Keep this page open, there’s no need to pay again.',
+      openTitle: 'Waiting for your payment.', openText: 'Already paid? Then there’s nothing you need to do, and please don’t pay again. You’ll get an email as soon as your payment is confirmed. Stopped before paying? You can simply order again. Order number: {o}.',
       failTitle: 'That didn’t work.', failText: 'Your payment failed or was cancelled, so nothing was charged. You can simply try again.',
       retry: 'Order again',
       footerLine: 'Tonight, we pause.', footTerms: 'Terms and conditions', footPrivacy: 'Privacy policy', footFine: 'No 18, no alcohol · © 2026 Bubbles & Bites',
@@ -730,8 +732,11 @@
   async function showDone(orderParam) {
     $('orderView').classList.add('hidden'); $('doneView').classList.remove('hidden');
     let saved = {}; try { saved = JSON.parse(sessionStorage.getItem('bnb-order') || '{}'); } catch (e) {}
+    if (saved.order !== orderParam) saved = {}; // from an earlier order in this tab
+    const fromLink = new URLSearchParams(location.search).get('payment') || '';
+    const payment = /^tr_[A-Za-z0-9]+$/.test(fromLink) ? fromLink : saved.payment;
     const name = saved.name ? ', ' + saved.name : '';
-    const order = saved.order || orderParam;
+    const order = orderParam;
     const set = (title, text, retry) => {
       $('doneEyebrow').textContent = t().doneEyebrow + (order ? ' · ' + order : '');
       $('doneTitle').textContent = title; $('doneText').textContent = text;
@@ -739,17 +744,20 @@
       if (/^\/(order|friends)/.test(saved.back || '')) $('doneRetry').href = saved.back;
     };
     set(t().checking, t().checkingText);
-    if (!saved.payment || saved.order !== orderParam) return set(t().openTitle, t().openText.replace('{o}', order));
-    for (let i = 0; i < 6; i++) {
+    const open = () => set(t().openTitle, t().openText.replace('{o}', order), true);
+    if (!payment) return open();
+    // Every 1.5 seconds at first, then every 4 seconds, for about 2 minutes in total.
+    for (let i = 0; i < 34; i++) {
+      if (i === 6) set(t().checking, t().slowText);
       try {
-        const r = await fetch('/api/order-status?payment=' + encodeURIComponent(saved.payment));
+        const r = await fetch('/api/order-status?payment=' + encodeURIComponent(payment));
         const s = (await r.json()).status;
         if (s === 'paid') return set(t().paidTitle.replace('{n}', name), t().paidText.replace('{o}', order));
         if (['failed', 'canceled', 'expired'].includes(s)) return set(t().failTitle, t().failText, true);
       } catch (e) {}
-      await new Promise(r => setTimeout(r, 1500));
+      await new Promise(r => setTimeout(r, i < 6 ? 1500 : 4000));
     }
-    set(t().openTitle, t().openText.replace('{o}', order));
+    open();
   }
 
   render();
