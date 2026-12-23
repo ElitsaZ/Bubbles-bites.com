@@ -306,13 +306,13 @@
       terms: 'Ik ga akkoord met de <a href="/algemene-voorwaarden" target="_blank" style="border-bottom:1px solid #B08D57">algemene voorwaarden</a> en het <a href="/privacybeleid" target="_blank" style="border-bottom:1px solid #B08D57">privacybeleid</a>.',
       allergyConsent: 'Ik geef toestemming om mijn allergie-informatie te bewaren en te gebruiken, ook door onze cateraar, om mijn box samen te stellen. Ik kan dit altijd intrekken via info@bubbles-bites.com.',
       voucherBtn: 'Vouchercode invullen', voucherLabel: 'Vouchercode', voucherApply: 'Gebruiken', voucherLine: 'Vriendenkorting',
-      voucherOn: '<b>Je vriendenkorting is geactiveerd.</b><br>Speciaal voor vrienden: nog {n} van {m} boxen beschikbaar. Bestel uiterlijk {d}.',
+      voucherOn: '<b>Je vriendenkorting is geactiveerd.</b><br>Er is een beperkt aantal boxen beschikbaar. Bestel uiterlijk {d}.',
       voucherDates: 'Voor deze speciale editie bezorgen we op 28, 29 en 30 december, tussen 9.00 en 17.00.',
       voucherErr: { invalid: 'Deze code kennen we niet. Controleer hem even.', closed: 'Deze actie is afgelopen.', full: 'Alle boxen van deze actie zijn vergeven.', unavailable: 'De code controleren lukt nu even niet. Probeer het zo nog eens.' },
       friendsRegular: 'Naar de gewone boxen',
       friends: {
         eyebrow: 'Speciaal voor vrienden', title: 'Eerst<br>met jou.', intro: 'De mooiste momenten deel je als eerste met de mensen die het dichtst bij je staan. Voordat we in januari echt beginnen, heffen we graag het glas met jou.<br><br>Kies je box, voeg je extra’s toe en zeg wanneer we langskomen. Wij doen de rest.',
-        s1title: 'Jouw box', firstDelivery: 'Bezorging', s3title: 'Wanneer brengen we je box?',
+        s1eyebrow: '01', s1title: 'Jouw box', firstDelivery: 'Bezorging', s3title: 'Wanneer brengen we je box?',
         states: { loading: ['Even kijken…', ''], invalid: ['Hm, deze link klopt niet.', 'Gebruik de link uit je uitnodiging, of vraag Elitsa of Pavel om een nieuwe.'], closed: ['Je bent net te laat.', 'De vriendenactie is afgelopen. Vanaf 15 januari bezorgen we onze gewone boxen.'], full: ['Ze zijn allemaal vergeven.', 'Alle vriendenboxen hebben een plekje gevonden. Vanaf 15 januari bezorgen we onze gewone boxen.'], unavailable: ['Dat lukt nu even niet.', 'Ververs de pagina over een minuutje, of mail ons op info@bubbles-bites.com.'] }
       },
       noReturnSingle: 'Je box wordt vers voor je gemaakt. Daarom geldt er geen bedenktijd en kun je hem niet annuleren of retourneren. Klopt er iets niet? Laat het ons weten, dan zoeken we een oplossing, zoals een vervangende box.',
@@ -374,13 +374,13 @@
       terms: 'I agree to the <a href="/terms" target="_blank" style="border-bottom:1px solid #B08D57">terms and conditions</a> and the <a href="/privacy" target="_blank" style="border-bottom:1px solid #B08D57">privacy policy</a>.',
       allergyConsent: 'I agree that my allergy information is stored and used, also by our caterer, to put together my box. I can withdraw this at any time via info@bubbles-bites.com.',
       voucherBtn: 'Enter a voucher code', voucherLabel: 'Voucher code', voucherApply: 'Apply', voucherLine: 'Friends discount',
-      voucherOn: '<b>Your friends discount is active.</b><br>Especially for friends: {n} of {m} boxes still available. Order by {d}.',
+      voucherOn: '<b>Your friends discount is active.</b><br>A limited number of boxes is available. Order by {d}.',
       voucherDates: 'For this special edition we deliver on 28, 29 and 30 December, between 9.00 and 17.00.',
       voucherErr: { invalid: 'We don’t recognise this code. Please check it.', closed: 'This offer has ended.', full: 'All boxes in this offer are taken.', unavailable: 'We can’t check the code right now. Please try again in a moment.' },
       friendsRegular: 'See the regular boxes',
       friends: {
         eyebrow: 'Especially for friends', title: 'First,<br>with you.', intro: 'The best moments are shared with the closest ones first. Before we really start in January, we would love to raise a glass with you.<br><br>Choose your box, add your extras and tell us when to stop by. We will take care of the rest.',
-        s1title: 'Your box', firstDelivery: 'Delivery', s3title: 'When shall we bring your box?',
+        s1eyebrow: '01', s1title: 'Your box', firstDelivery: 'Delivery', s3title: 'When shall we bring your box?',
         states: { loading: ['One moment…', ''], invalid: ['This link isn’t quite right.', 'Please use the link from your invitation, or ask Elitsa or Pavel for a new one.'], closed: ['Just missed it.', 'The friends offer has ended. We deliver our regular boxes from 15 January.'], full: ['They are all taken.', 'Every friends box has found a home. We deliver our regular boxes from 15 January.'], unavailable: ['That did not work just now.', 'Please refresh the page in a minute, or email us at info@bubbles-bites.com.'] }
       },
       noReturnSingle: 'Your box is freshly made for you. That is why there is no withdrawal period, and it cannot be cancelled or returned. Something not right? Let us know, and we will find a solution, such as a replacement.',
@@ -480,7 +480,7 @@
   }
   function renderVoucher() {
     $('voucherOn').classList.toggle('hidden', !S.voucher);
-    if (S.voucher) $('voucherOn').innerHTML = t().voucherOn.replace('{n}', S.left).replace('{m}', C.friends.limit).replace('{d}', dateLabel(C.friends.lastOrderDay));
+    if (S.voucher) $('voucherOn').innerHTML = t().voucherOn.replace('{d}', dateLabel(C.friends.lastOrderDay));
     $('voucherBtn').classList.toggle('hidden', !!S.voucher);
     if (S.voucher) $('voucherField').classList.add('hidden');
     $('dateHint').textContent = S.voucher ? t().voucherDates : t().dateHint;
