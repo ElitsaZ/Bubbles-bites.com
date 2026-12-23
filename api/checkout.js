@@ -133,6 +133,12 @@ module.exports = async (req, res) => {
       return res.status(409).json({ error: 'voucher', reason: 'unavailable' });
     }
 
+    // Put the payment id in the return address, so the thank-you page also works when the customer
+    // comes back in another tab or browser (for example from the bank app). Not worth losing an order over.
+    await mollie.updatePayment(payment.id, {
+      redirectUrl: site + '/order?order=' + encodeURIComponent(order) + '&payment=' + encodeURIComponent(payment.id)
+    }).catch(e => console.warn('Could not update the return address', payment.id, e.message));
+
     res.status(200).json({
       order,
       amount,
