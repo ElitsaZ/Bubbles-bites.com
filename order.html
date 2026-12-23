@@ -182,6 +182,8 @@
           <legend><span class="eyebrow" data-t="s3eyebrow"></span><h2 data-t="s3title"></h2></legend>
           <p class="hint" id="dateHint"></p>
           <div class="dates" id="dates"></div>
+          <span class="label" id="slotLabel" data-t="slotLabel" style="margin-top:10px"></span>
+          <div class="dates" id="slots" role="radiogroup" aria-labelledby="slotLabel"></div>
           <p class="msg hidden" id="dateMsg"></p>
         </fieldset>
 
@@ -291,7 +293,8 @@
       allergies: { gluten: 'Gluten', dairy: 'Melk / lactose', egg: 'Ei', nuts: 'Noten', peanuts: 'Pinda', fish: 'Vis', shellfish: 'Schaaldieren', soy: 'Soja', sesame: 'Sesam' },
       allergyOther: 'Iets anders? Schrijf het hier',
       s3eyebrow: '03 · Bezorging', s3title: 'Wanneer brengen we je eerste box?',
-      dateHint: 'We bezorgen op vrijdag en zaterdag tussen 9.00 en 17.00. Bij een pakket komt je box daarna elke maand op dezelfde dag.',
+      slotLabel: 'Welk tijdvak past jou?', slotLine: 'Tijd',
+      dateHint: 'We bezorgen op vrijdag en zaterdag. Bij een pakket komt je box daarna elke maand op dezelfde dag.',
       s4eyebrow: '04 · Je gegevens', s4title: 'Waar mogen we aanbellen?',
       firstName: 'Voornaam', lastName: 'Achternaam', email: 'E-mail', emailPh: 'jij@voorbeeld.nl',
       phone: 'Telefoon', phonePh: '6 12345678',
@@ -307,7 +310,7 @@
       allergyConsent: 'Ik geef toestemming om mijn allergie-informatie te bewaren en te gebruiken, ook door onze cateraar, om mijn box samen te stellen. Ik kan dit altijd intrekken via info@bubbles-bites.com.',
       voucherBtn: 'Vouchercode invullen', voucherLabel: 'Vouchercode', voucherApply: 'Gebruiken', voucherLine: 'Vriendenkorting',
       voucherOn: '<b>Je vriendenkorting is geactiveerd.</b><br>Er is een beperkt aantal boxen beschikbaar. Bestel uiterlijk {d}.',
-      voucherDates: 'Voor deze speciale editie bezorgen we op 28, 29 en 30 december, tussen 9.00 en 17.00.',
+      voucherDates: 'Voor deze speciale editie bezorgen we op 28, 29 en 30 december.',
       voucherErr: { invalid: 'Deze code kennen we niet. Controleer hem even.', closed: 'Deze actie is afgelopen.', full: 'Alle boxen van deze actie zijn vergeven.', unavailable: 'De code controleren lukt nu even niet. Probeer het zo nog eens.' },
       friendsRegular: 'Naar de gewone boxen',
       friends: {
@@ -315,7 +318,7 @@
         s1eyebrow: '01', s1title: 'Jouw box', firstDelivery: 'Bezorging', s3title: 'Wanneer brengen we je box?',
         states: { loading: ['Even kijken…', ''], invalid: ['Hm, deze link klopt niet.', 'Gebruik de link uit je uitnodiging, of vraag Elitsa of Pavel om een nieuwe.'], closed: ['Je bent net te laat.', 'De vriendenactie is afgelopen. Vanaf 15 januari bezorgen we onze gewone boxen.'], full: ['Ze zijn allemaal vergeven.', 'Alle vriendenboxen hebben een plekje gevonden. Vanaf 15 januari bezorgen we onze gewone boxen.'], unavailable: ['Dat lukt nu even niet.', 'Ververs de pagina over een minuutje, of mail ons op info@bubbles-bites.com.'] }
       },
-      noReturnSingle: 'Je box wordt vers voor je gemaakt. Daarom geldt er geen bedenktijd en kun je hem niet annuleren of retourneren. Klopt er iets niet? Laat het ons weten, dan zoeken we een oplossing, zoals een vervangende box.',
+      noReturnSingle: 'Je box wordt vers voor je gemaakt. Daarom geldt er geen bedenktijd en kun je hem niet annuleren of retourneren. Klopt er iets niet? Laat het ons weten, dan zoeken we een oplossing.',
       noReturnPack: 'Boxen worden vers gemaakt en kunnen niet retour. Je pakket kun je tot 14 dagen na je eerste box stoppen. Bezorgde boxen betaal je wel.',
       footWithdraw: 'Overeenkomst herroepen',
       pay: 'Bestellen en betalen', payHint: 'Je betaalt nu alleen je eerste box. Bij een pakket worden de volgende boxen automatisch afgeschreven; je krijgt altijd eerst een mail.',
@@ -331,7 +334,7 @@
       },
       free: '12e box gratis',
       errors: {
-        plan: 'Kies een box.', date: 'Kies je eerste bezorgdag.', name: 'Vul je voor- en achternaam in.', email: 'Vul een geldig e-mailadres in.',
+        plan: 'Kies een box.', date: 'Kies je bezorgdag.', slot: 'Kies een tijdvak voor je bezorging.', name: 'Vul je voor- en achternaam in.', email: 'Vul een geldig e-mailadres in.',
         phone: 'Vul een geldig telefoonnummer in.', postcode: 'Vul een geldige postcode in, bijvoorbeeld 2011 AB.', houseNumber: 'Vul je huisnummer in.',
         address: 'Vul je straat en plaats in.', outside: 'We bezorgen nog niet op deze postcode.', dob: 'Vul een geldige geboortedatum in.',
         under18: 'Je moet 18 jaar of ouder zijn om te bestellen.', terms: 'Ga akkoord met de voorwaarden om verder te gaan.', allergyConsent: 'Geef toestemming voor het gebruik van je allergie-informatie, of haal de allergieën weg.',
@@ -359,7 +362,8 @@
       allergies: { gluten: 'Gluten', dairy: 'Milk / lactose', egg: 'Egg', nuts: 'Tree nuts', peanuts: 'Peanuts', fish: 'Fish', shellfish: 'Shellfish', soy: 'Soy', sesame: 'Sesame' },
       allergyOther: 'Anything else? Write it here',
       s3eyebrow: '03 · Delivery', s3title: 'When shall we bring your first box?',
-      dateHint: 'We deliver on Fridays and Saturdays between 9.00 and 17.00. With a package, your box then arrives every month on the same day.',
+      slotLabel: 'Which time suits you?', slotLine: 'Time',
+      dateHint: 'We deliver on Fridays and Saturdays. With a package, your box then arrives every month on the same day.',
       s4eyebrow: '04 · Your details', s4title: 'Where shall we ring the bell?',
       firstName: 'First name', lastName: 'Last name', email: 'Email', emailPh: 'you@example.com',
       phone: 'Phone', phonePh: '6 12345678',
@@ -375,7 +379,7 @@
       allergyConsent: 'I agree that my allergy information is stored and used, also by our caterer, to put together my box. I can withdraw this at any time via info@bubbles-bites.com.',
       voucherBtn: 'Enter a voucher code', voucherLabel: 'Voucher code', voucherApply: 'Apply', voucherLine: 'Friends discount',
       voucherOn: '<b>Your friends discount is active.</b><br>A limited number of boxes is available. Order by {d}.',
-      voucherDates: 'For this special edition we deliver on 28, 29 and 30 December, between 9.00 and 17.00.',
+      voucherDates: 'For this special edition we deliver on 28, 29 and 30 December.',
       voucherErr: { invalid: 'We don’t recognise this code. Please check it.', closed: 'This offer has ended.', full: 'All boxes in this offer are taken.', unavailable: 'We can’t check the code right now. Please try again in a moment.' },
       friendsRegular: 'See the regular boxes',
       friends: {
@@ -383,7 +387,7 @@
         s1eyebrow: '01', s1title: 'Your box', firstDelivery: 'Delivery', s3title: 'When shall we bring your box?',
         states: { loading: ['One moment…', ''], invalid: ['This link isn’t quite right.', 'Please use the link from your invitation, or ask Elitsa or Pavel for a new one.'], closed: ['Just missed it.', 'The friends offer has ended. We deliver our regular boxes from 15 January.'], full: ['They are all taken.', 'Every friends box has found a home. We deliver our regular boxes from 15 January.'], unavailable: ['That did not work just now.', 'Please refresh the page in a minute, or email us at info@bubbles-bites.com.'] }
       },
-      noReturnSingle: 'Your box is freshly made for you. That is why there is no withdrawal period, and it cannot be cancelled or returned. Something not right? Let us know, and we will find a solution, such as a replacement.',
+      noReturnSingle: 'Your box is freshly made for you. That is why there is no withdrawal period, and it cannot be cancelled or returned. Something not right? Let us know, and we will find a solution.',
       noReturnPack: 'Boxes are freshly made and cannot be returned. You can stop your package until 14 days after your first box. Delivered boxes still need to be paid.',
       footWithdraw: 'Withdraw from contract',
       pay: 'Order and pay', payHint: 'You only pay for your first box now. With a package, the next boxes are collected automatically; we always email you first.',
@@ -399,7 +403,7 @@
       },
       free: '12th box free',
       errors: {
-        plan: 'Choose a box.', date: 'Choose your first delivery day.', name: 'Fill in your first and last name.', email: 'Fill in a valid email address.',
+        plan: 'Choose a box.', date: 'Choose your delivery day.', slot: 'Choose a time slot for your delivery.', name: 'Fill in your first and last name.', email: 'Fill in a valid email address.',
         phone: 'Fill in a valid phone number.', postcode: 'Fill in a valid postcode, for example 2011 AB.', houseNumber: 'Fill in your house number.',
         address: 'Fill in your street and town.', outside: 'We don’t deliver to this postcode yet.', dob: 'Fill in a valid date of birth.',
         under18: 'You must be 18 or older to order.', terms: 'Please agree to the terms to continue.', allergyConsent: 'Please agree to the use of your allergy information, or remove the allergies.',
@@ -434,7 +438,7 @@
   const dateLabel = iso => new Intl.DateTimeFormat(t().locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
 
   // ---------- State ----------
-  const S = { plan: 'three', af: 'none', bites: false, allergies: [], date: '', addrSource: '', manual: false, lookupKey: '', voucher: '', left: 0 };
+  const S = { plan: 'three', af: 'none', bites: false, allergies: [], date: '', slot: '', addrSource: '', manual: false, lookupKey: '', voucher: '', left: 0 };
   const percent = () => S.voucher ? C.friendsPercent(S.af) : 0;
   const PHONE_CODES = [['+31', 'NL'], ['+32', 'BE'], ['+49', 'DE'], ['+44', 'UK'], ['+33', 'FR'], ['+359', 'BG'], ['+34', 'ES'], ['+39', 'IT'], ['+48', 'PL'], ['+351', 'PT'], ['+353', 'IE'], ['+41', 'CH'], ['+43', 'AT'], ['+46', 'SE'], ['+45', 'DK'], ['+47', 'NO'], ['+30', 'GR'], ['+40', 'RO'], ['+1', 'US/CA']];
 
@@ -448,7 +452,7 @@
     document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === L));
     $('formSection').classList.toggle('hidden', friendsState !== 'ok');
     $('friendsRegular').classList.toggle('hidden', ['ok', 'loading', 'unavailable'].includes(friendsState));
-    renderPlans(); renderAf(); renderAllergies(); renderDates(); renderVoucher(); renderSummary();
+    renderPlans(); renderAf(); renderAllergies(); renderDates(); renderSlots(); renderVoucher(); renderSummary();
     $('bitesPrice').textContent = delta(C.extraBites);
   }
 
@@ -517,6 +521,10 @@
         '<small>' + day.replace(',', '') + '</small>' + parts.join(' ') + '</label>';
     }).join('');
   }
+  function renderSlots() {
+    $('slots').innerHTML = Object.keys(C.slots).map(k => '<label class="chip' + (S.slot === k ? ' on' : '') + '"><input type="radio" name="slot" value="' + k + '"' + (S.slot === k ? ' checked' : '') + '>' + C.slots[k][L] + '</label>').join('');
+  }
+  $('slots').addEventListener('change', e => { S.slot = e.target.value; renderSlots(); renderSummary(); $('dateMsg').classList.add('hidden'); });
   function renderSummary() {
     const p = C.price(S.plan, S.af, S.bites, percent());
     $('noReturn').textContent = S.plan === 'single' ? t().noReturnSingle : t().noReturnPack;
@@ -527,6 +535,7 @@
     if (S.bites) lines.push([t().biteslabel, delta(C.extraBites)]);
     if (p.discount) lines.push([t().voucherLine, delta(-p.discount)]);
     lines.push([t().firstDelivery, S.date ? dateLabel(S.date) : t().pickDate]);
+    lines.push([t().slotLine, S.slot ? C.slots[S.slot][L] : t().pickDate]);
     $('sumLines').innerHTML = lines.map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('');
     $('sumTotal').textContent = money(p.firstBox);
     $('sumNext').textContent = S.plan === 'single' ? t().nextSingle : t()[S.plan === 'three' ? 'nextThree' : 'nextYearly'].replace('{p}', money(p.nextBox));
@@ -647,7 +656,7 @@
     fd.append('q6_email', o.email); fd.append('q7_phoneNumber[full]', o.phone);
     fd.append('q4_address[addr_line1]', o.street); fd.append('q4_address[addr_line2]', o.houseNumber + (o.addition ? ' ' + o.addition : ''));
     fd.append('q4_address[city]', o.city); fd.append('q4_address[postal]', formatPostcode(o.postcode));
-    fd.append('q10_addressFound', o.addressSource); fd.append('q11_deliveryNotes', (o.voucher ? '[Friends voucher] ' : '') + o.deliveryNotes);
+    fd.append('q10_addressFound', o.addressSource); fd.append('q11_deliveryNotes', (o.voucher ? '[Friends voucher] ' : '') + '[' + C.slots[o.slot].en + '] ' + o.deliveryNotes);
     fd.append('q12_boxPlan', C.plans[o.plan].jotform);
     const [y, m, d] = o.firstDelivery.split('-');
     fd.append('q13_firstDelivery[month]', m); fd.append('q13_firstDelivery[day]', d); fd.append('q13_firstDelivery[year]', y);
@@ -667,6 +676,7 @@
     const pc = normPostcode($('postcode').value);
     if (!S.plan) return fail(E.plan);
     if (!S.date) { $('dateMsg').textContent = E.date; $('dateMsg').classList.remove('hidden'); return fail(E.date, $('dates')); }
+    if (!S.slot) { $('dateMsg').textContent = E.slot; $('dateMsg').classList.remove('hidden'); return fail(E.slot, $('slots')); }
     if (!$('firstName').value.trim() || !$('lastName').value.trim()) return fail(E.name, $('firstName'));
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) return fail(E.email, $('email'));
     const phone = fullPhone();
@@ -688,7 +698,7 @@
     const o = {
       plan: S.plan, alcoholFree: S.af, extraBites: S.bites,
       allergies: [...allergyNames, other].filter(Boolean).join(', '),
-      firstDelivery: S.date,
+      firstDelivery: S.date, slot: S.slot,
       firstName: $('firstName').value.trim(), lastName: $('lastName').value.trim(), email: $('email').value.trim(), phone,
       postcode: pc, houseNumber: $('houseNumber').value, addition: $('addition').value.trim().toUpperCase(),
       street: $('street').value.trim(), city: $('city').value.trim(), addressSource: S.addrSource || 'manual',

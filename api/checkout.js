@@ -25,6 +25,7 @@ module.exports = async (req, res) => {
     extraBites: b.extraBites === true,
     allergies: clean(b.allergies, 1000),
     firstDelivery: clean(b.firstDelivery, 10),
+    slot: clean(b.slot, 12),
     firstName: clean(b.firstName, 80),
     lastName: clean(b.lastName, 80),
     email: clean(b.email, 120).toLowerCase(),
@@ -49,6 +50,7 @@ module.exports = async (req, res) => {
   if (!Object.prototype.hasOwnProperty.call(CONFIG.plans, o.plan)) problems.push('plan');
   if (!Object.prototype.hasOwnProperty.call(CONFIG.alcoholFree, o.alcoholFree)) problems.push('alcoholFree');
   if (!dates.includes(o.firstDelivery)) problems.push('firstDelivery');
+  if (!Object.prototype.hasOwnProperty.call(CONFIG.slots, o.slot)) problems.push('slot');
   if (!o.firstName || !o.lastName) problems.push('name');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) problems.push('email');
   if (!/^\+\d{8,15}$/.test(o.phone)) problems.push('phone');
@@ -85,13 +87,14 @@ module.exports = async (req, res) => {
 
     // ---- HubSpot: order deal ----
     const dealId = await createDeal({
-      dealname: order + ' · ' + plan.hubspot + ' · ' + o.firstName + ' ' + o.lastName + (friends ? ' · Friends offer' : ''),
+      dealname: order + ' · ' + plan.hubspot + ' · ' + o.firstName + ' ' + o.lastName + ' · ' + CONFIG.slots[o.slot].en + (friends ? ' · Friends offer' : ''),
       pipeline: CONFIG.hubspot.pipeline,
       dealstage: CONFIG.hubspot.stages.awaitingPayment,
       amount: price.packageValue.toFixed(2),
       order_number: order,
       box_plan: plan.hubspot,
       first_delivery_date: o.firstDelivery,
+      delivery_slot: CONFIG.slots[o.slot].en, // optional HubSpot field; the slot is also in the deal name
       alcohol_free: CONFIG.alcoholFree[o.alcoholFree].hubspot,
       extra_bites_for_2_more_people: o.extraBites ? 'true' : 'false',
       allergies: o.allergies || 'None',
@@ -107,7 +110,7 @@ module.exports = async (req, res) => {
       name: o.firstName + ' ' + o.lastName,
       email: o.email,
       locale: o.lang === 'en' ? 'en_US' : 'nl_NL',
-      metadata: { contactId }
+      metadata: { contactId, slot: o.slot }
     });
     const methods = await mollie.payMethods(o.plan === 'single' ? 'oneoff' : 'first', amount);
     const payment = await mollie.createPayment({
@@ -120,7 +123,7 @@ module.exports = async (req, res) => {
       locale: o.lang === 'en' ? 'en_US' : 'nl_NL',
       ...(methods ? { method: methods } : {}),
       metadata: {
-        order, dealId, contactId, plan: o.plan, firstDelivery: o.firstDelivery,
+        order, dealId, contactId, plan: o.plan, firstDelivery: o.firstDelivery, slot: o.slot,
         name: o.firstName, email: o.email, lang: o.lang, af: o.alcoholFree, bites: o.extraBites, ...(friends ? { voucher: 'friends' } : {})
       }
     });
