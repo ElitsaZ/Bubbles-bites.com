@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
   try {
     const id = crypto.createHash('sha256').update([o.order, o.email, o.when].join('|')).digest('hex').slice(0, 24);
     await email.alertOwner('Withdrawal: ' + o.order, ['Name: ' + o.name, 'Email: ' + o.email, 'Received: ' + o.when,
-      'Check that the name and email match the order. For a package: set Subscription status to Canceled in HubSpot, so nothing more is charged.', 'Refund boxes that are paid but not delivered within 14 days. A Single Box has no right of withdrawal (freshly made food): reply kindly to the customer if the order is a Single Box.'], 'wd-owner-' + id);
+      'Check that the name and email match the order. For a package: set Package status to Canceled in Brevo, so nothing more is charged.', 'Refund boxes that are paid but not delivered within 14 days. A Single Box has no right of withdrawal (freshly made food): reply kindly to the customer if the order is a Single Box.'], 'wd-owner-' + id);
     await email.send({ to: o.email, ...mails.withdrawal(L, o), key: 'wd-' + id });
     res.status(200).json({ ok: true });
   } catch (err) {

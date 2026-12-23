@@ -1,5 +1,5 @@
 // Receives an order from the order page, checks it, calculates the price itself,
-// creates the contact and the order deal in HubSpot, and starts the first payment in Mollie.
+// creates the contact and the order deal in Brevo, and starts the first payment in Mollie.
 
 const crypto = require('crypto');
 const CONFIG = require('../lib/config.js');
@@ -70,7 +70,7 @@ module.exports = async (req, res) => {
   try {
     if (friends && (await left()) < 1) return res.status(409).json({ error: 'voucher', reason: 'full' });
 
-    // ---- HubSpot: contact ----
+    // ---- Brevo: contact ----
     const contactId = await upsertContact({
       email: o.email,
       firstname: o.firstName,
@@ -85,17 +85,20 @@ module.exports = async (req, res) => {
       delivery_notes: o.deliveryNotes
     });
 
-    // ---- HubSpot: order deal ----
+    // ---- Brevo: order deal ----
     const dealId = await createDeal({
-      dealname: order + ' · ' + plan.hubspot + ' · ' + o.firstName + ' ' + o.lastName + ' · ' + CONFIG.slots[o.slot].en + (friends ? ' · Friends offer' : ''),
-      pipeline: CONFIG.hubspot.pipeline,
-      dealstage: CONFIG.hubspot.stages.awaitingPayment,
+      dealname: order + ' · ' + plan.crm + ' · ' + o.firstName + ' ' + o.lastName + ' · ' + CONFIG.slots[o.slot].en + (friends ? ' · Friends offer' : ''),
+      pipeline: CONFIG.crm.pipeline,
+      dealstage: CONFIG.crm.stages.awaitingPayment,
       amount: price.packageValue.toFixed(2),
       order_number: order,
-      box_plan: plan.hubspot,
+      box_plan: plan.crm,
       first_delivery_date: o.firstDelivery,
-      delivery_slot: CONFIG.slots[o.slot].en, // optional HubSpot field; the slot is also in the deal name
-      alcohol_free: CONFIG.alcoholFree[o.alcoholFree].hubspot,
+      delivery_slot: CONFIG.slots[o.slot].en,
+      delivery_address: o.street + ' ' + o.houseNumber + (o.addition ? ' ' + o.addition : '') + ', ' + o.postcode + ' ' + o.city,
+      delivery_phone: o.phone,
+      delivery_notes: o.deliveryNotes || 'None',
+      alcohol_free: CONFIG.alcoholFree[o.alcoholFree].crm,
       extra_bites_for_2_more_people: o.extraBites ? 'true' : 'false',
       allergies: o.allergies || 'None',
       n18_confirmed: 'true',
@@ -129,7 +132,7 @@ module.exports = async (req, res) => {
     });
     if (friends && !(await withinLimit())) {
       await mollie.cancelPayment(payment.id).catch(() => {}); // the customer never sees this payment link
-      await updateDeal(dealId, { dealstage: CONFIG.hubspot.stages.canceled, payment_status: 'Canceled' }).catch(() => {});
+      await updateDeal(dealId, { dealstage: CONFIG.crm.stages.canceled, payment_status: 'Canceled' }).catch(() => {});
       return res.status(409).json({ error: 'voucher', reason: 'unavailable' });
     }
 

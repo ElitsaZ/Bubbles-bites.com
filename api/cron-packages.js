@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: 'email_not_configured' });
   }
   try {
-    const io = { mollie: services.mollie, updateDeal: services.updateDealStrict, activePackages: services.activePackages, send: email.send, alertOwner: email.alertOwner, mails };
+    const io = { mollie: services.mollie, updateDeal: services.updateDealStrict, activePackages: services.activePackages, deals: services.deals, send: email.send, alertOwner: email.alertOwner, mails };
     const report = await runAll(CONFIG.todayAmsterdam(), process.env.SITE_URL || 'https://www.bubbles-bites.com', io, live);
     console.log((live ? 'Packages' : 'REHEARSAL, nothing charged or sent'), JSON.stringify(report));
     res.status(200).json({ live, report });

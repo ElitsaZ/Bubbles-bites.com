@@ -1,5 +1,5 @@
 // The order page asks this after the customer returns from Mollie.
-// It also updates HubSpot, in case the webhook has not arrived yet (for example on a protected preview link).
+// It also updates Brevo, in case the webhook has not arrived yet (for example on a protected preview link).
 
 const { syncPayment } = require('../lib/sync.js');
 const { siteUrl } = require('../lib/services.js');

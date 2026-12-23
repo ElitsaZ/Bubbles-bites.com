@@ -16,7 +16,7 @@ module.exports = async (req, res) => {
     const link = readToken(token);
     if (!link) return res.status(400).json({ error: 'link' });
     const deal = await getDeal(link.dealId, FIELDS);
-    const stages = CONFIG.hubspot.stages;
+    const stages = CONFIG.crm.stages;
     if (deal.properties.subscription_status !== 'Active' || ![stages.paid, stages.active].includes(deal.properties.dealstage)) return res.status(410).json({ error: 'expired' });
     let k = readDeal(deal);
     if (k.next !== link.delivery) return res.status(410).json({ error: 'expired' });
@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
       const pause = b.pause === true;
       if (pause && !canPause) return res.status(409).json({ error: 'no_pauses' });
       const props = {
-        alcohol_free: CONFIG.alcoholFree[b.alcoholFree].hubspot,
+        alcohol_free: CONFIG.alcoholFree[b.alcoholFree].crm,
         extra_bites_for_2_more_people: b.extraBites === true ? 'true' : 'false',
         pause_next_box: pause ? 'true' : 'false'
       };
