@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
     if (!CONFIG.friendsOpen()) return res.status(409).json({ error: 'voucher', reason: 'closed' });
     if (o.plan !== 'single') return res.status(400).json({ error: 'invalid', fields: ['plan'] });
   }
-  const dates = friends ? CONFIG.friends.dates : CONFIG.availableDates();
+  const dates = friends ? CONFIG.friendsDates() : CONFIG.availableDates();
   const problems = [];
   if (!Object.prototype.hasOwnProperty.call(CONFIG.plans, o.plan)) problems.push('plan');
   if (!Object.prototype.hasOwnProperty.call(CONFIG.alcoholFree, o.alcoholFree)) problems.push('alcoholFree');

@@ -317,7 +317,7 @@
       allergyConsent: 'Ik geef toestemming om mijn allergie-informatie te bewaren en te gebruiken, ook door onze cateraar, om mijn box samen te stellen. Ik kan dit altijd intrekken via info@bubbles-bites.com.',
       voucherBtn: 'Vouchercode invullen', voucherLabel: 'Vouchercode', voucherApply: 'Gebruiken', voucherLine: 'Vriendenkorting',
       voucherOn: '<b>Je vriendenkorting is geactiveerd.</b><br>Er is een beperkt aantal boxen beschikbaar. Bestel uiterlijk {d}.',
-      voucherDates: 'Voor deze speciale editie bezorgen we op 15 en 16 januari.',
+      voucherDates: 'Voor deze speciale editie bezorgen we op 31 december (bestel uiterlijk 30 december) en 2 januari.',
       voucherErr: { invalid: 'Deze code kennen we niet. Controleer hem even.', closed: 'Deze actie is afgelopen.', full: 'Alle boxen van deze actie zijn vergeven.', unavailable: 'De code controleren lukt nu even niet. Probeer het zo nog eens.' },
       friendsRegular: 'Naar de gewone boxen', photoAlt: 'Vier vrienden proosten lachend in de keuken',
       friends: {
@@ -387,7 +387,7 @@
       allergyConsent: 'I agree that my allergy information is stored and used, also by our caterer, to put together my box. I can withdraw this at any time via info@bubbles-bites.com.',
       voucherBtn: 'Enter a voucher code', voucherLabel: 'Voucher code', voucherApply: 'Apply', voucherLine: 'Friends discount',
       voucherOn: '<b>Your friends discount is active.</b><br>A limited number of boxes is available. Order by {d}.',
-      voucherDates: 'For this special edition we deliver on 15 and 16 January.',
+      voucherDates: 'For this special edition we deliver on 31 December (order by 30 December) and 2 January.',
       voucherErr: { invalid: 'We don’t recognise this code. Please check it.', closed: 'This offer has ended.', full: 'All boxes in this offer are taken.', unavailable: 'We can’t check the code right now. Please try again in a moment.' },
       friendsRegular: 'See the regular boxes', photoAlt: 'Four friends laughing and raising a glass in the kitchen',
       friends: {
@@ -525,7 +525,7 @@
   $('allergyOther').addEventListener('input', renderConsent);
 
   function renderDates() {
-    const list = S.voucher ? C.friends.dates : C.availableDates();
+    const list = S.voucher ? C.friendsDates() : C.availableDates();
     if (S.date && !list.includes(S.date)) S.date = '';
     $('dates').innerHTML = list.map(d => {
       const parts = dateLabel(d).split(' ');
