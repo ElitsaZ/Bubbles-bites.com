@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your feedback · Bubbles &amp; Bites</title>
+<meta name="description" content="Tell us how your pause was. It takes a few minutes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2B2438">
+<meta property="og:title" content="How was your pause?">
+<meta property="og:description" content="Share your honest opinion of your Bubbles &amp; Bites box.">
+<meta property="og:image" content="https://www.bubbles-bites.com/assets/share-logo.png">
+<link rel="icon" type="image/png" href="/assets/logo-header.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lora:wght@400;500&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+  .fb{max-width:820px}
+  .fb h1{font-size:clamp(44px,6vw,76px)}
+  .fb form{gap:52px;margin-top:20px}
+  .q{gap:0;scroll-margin-top:110px}
+  .q legend,.q .legend{display:block;margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-size:clamp(26px,3vw,32px);line-height:1.2}
+  .q .hint{margin:-8px 0 18px}
+  .star{color:var(--gold)}
+  .chip{display:inline-flex;align-items:center;min-height:44px}
+  .chip:has(input:checked){border-color:var(--gold);background:rgba(176,141,87,.28)}
+  .chip:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
+  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px;max-width:640px}
+  .nums .chip{justify-content:center;padding:10px 0}
+  @media (max-width:560px){.nums.ten{grid-template-columns:repeat(5,1fr)}}
+  .ends{display:flex;justify-content:space-between;gap:20px;max-width:640px;margin:10px 0 0;font-size:14px;color:var(--soft)}
+  .part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:14px 0;border-top:1px solid rgba(250,246,238,.16)}
+  .part .scale{display:flex;gap:6px}
+  .part .chip{justify-content:center;min-width:44px;padding:8px 10px}
+  .part .chip.none{font-size:13px;white-space:nowrap}
+  @media (max-width:680px){.part{grid-template-columns:1fr}.part .scale{justify-content:space-between}.part .chip{flex:1 1 0;min-width:0;padding:8px 2px}.part .chip.none{flex:0 0 auto;padding:8px 10px}}
+  .q .field textarea{min-height:84px;border:1px solid var(--line);padding:14px}
+  .other{margin-top:16px;max-width:460px}
+  .q.bad legend,.q.bad .legend{color:var(--err)}
+  .q .msg{margin-top:12px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/assets/logo-header.png" alt="Bubbles &amp; Bites"></a>
+</div></header>
+<section class="dark done"><div class="wrap fb">
+  <div class="eyebrow">The art of the pause</div>
+  <h1 id="title" tabindex="-1" style="outline:none">Pause Experience Feedback</h1>
+  <div class="rule"></div>
+  <p id="intro">Rate your overall experience, share what you liked, and tell us what we can improve.</p>
+  <form id="f" novalidate>
+    <p class="hint" id="reqNote">Questions with <span class="star">*</span> need an answer.</p>
+    <div id="qs" style="display:contents"></div>
+    <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div class="submit">
+      <p class="msg hidden" id="msg" role="alert"></p>
+      <button class="btn" type="submit" id="send">Submit feedback</button>
+      <p class="hint">We use your answers to improve our boxes, and only quote you if you say yes. Read our <a href="/privacy" style="border-bottom:1px solid var(--gold)">privacy policy</a>.</p>
+    </div>
+  </form>
+  <noscript><p>Please use <a href="https://form.jotform.com/263621356704052" style="border-bottom:1px solid var(--gold)">this version of the form</a>.</p></noscript>
+</div></section>
+<footer><div class="wrap">
+  <img src="/assets/logo-footer.png" alt="Bubbles &amp; Bites">
+  <div class="legal"><a href="/terms">Terms and conditions</a><a href="/privacy">Privacy policy</a><a href="mailto:info@bubbles-bites.com">info@bubbles-bites.com</a></div>
+  <div class="fine">No 18, no alcohol</div>
+</div></footer>
+<script>
+(function () {
+  // Answers go to JotForm form 263621356704052. "name" and the option values must stay exactly as in JotForm.
+  // You can change the question text here freely. If you add, remove or rename an option in JotForm, change it here too.
+  const FORM = '263621356704052';
+  const YMN = ['Yes', 'Maybe', 'No'];
+  const Q = [
+    { type: 'nums', name: 'q2_q2_rating0', req: 1, from: 1, to: 10, ends: ['Not good', 'Excellent'], text: 'How was your pause overall?' },
+    { type: 'matrix', name: 'q3_q3_matrix1', req: 1, text: 'Rate each part of your experience', hint: '1 = low, 5 = high',
+      rows: ['Delivery', 'First impression of the box', 'Bubbles', 'Bites', 'Music', 'Leaflets', 'Communication around placing & receiving the order', 'Bites and bubbles together'] },
+    { type: 'radio', name: 'q20_whatDid', req: 1, text: 'What did you do with the leaflet in the box?', opts: ['Read all of it', 'Read parts of it', 'Glanced at it', "Didn't open it", "Didn't see one"] },
+    { type: 'radio', name: 'q21_imagineYour', req: 1, other: 1, text: 'Would a QR card instead of the leaflet be better or worse?', opts: ['Much better', 'A bit better', 'No difference', 'A bit worse', 'Much worse'] },
+    { type: 'radio', name: 'q4_q4_radio2', req: 1, text: 'Were the bites preparations clear?', opts: ['Yes', 'Mostly', 'No'] },
+    { type: 'text', name: 'q26_whichBite26', req: 1, text: 'Which bite was your favourite?' },
+    { type: 'nums', name: 'q34_howWas34', from: 1, to: 5, ends: ['Too little', 'Just right', 'Too much'], text: 'How was the amount of food?' },
+    { type: 'radio', name: 'q35_whichBottle', text: 'Which bottle did you have?', opts: ['standard', 'alcohol free'], show: { standard: 'Champagne', 'alcohol free': 'Alcohol-free' } },
+    { type: 'radio', name: 'q30_howWas', other: 1, text: 'How was the sweetness of the bubbles?', opts: ['Loved the taste', 'Enjoyed the flavour', 'The sweetness was just right', 'It was too sweet', 'It wasn’t sweet enough', 'The taste wasn’t for me'] },
+    { type: 'radio', name: 'q18_didYou', req: 1, text: 'Did you scan the music QR code?', opts: ['Yes', "I tried, but it didn't work", "No, I didn't want to use my phone", "No, I wasn't interested in the music", "I didn't notice it"] },
+    { type: 'check', name: 'q23_whichStatements', req: 1, other: 1, text: 'Which statements describe your music experience?', hint: 'Choose all that apply.', opts: ['I enjoyed having music as part of the experience', 'The music added to the atmosphere', 'The music was easy to access using the QR code', 'I tried to access the music but had trouble', 'I did not use or listen to the music', 'The music was not to my taste', 'I would have preferred a different music selection'] },
+    { type: 'radio', name: 'q9_q9_radio7', req: 1, text: 'How does €169.99 feel?', opts: ['Good value', 'Fair', 'A bit high', 'Too high'] },
+    { type: 'radio', name: 'q27_wouldYou', req: 1, text: 'At the regular price, would you order again for yourself?', opts: YMN },
+    { type: 'radio', name: 'q28_wouldYou28', req: 1, text: 'At the regular price, would you order again as a gift?', opts: YMN },
+    { type: 'radio', name: 'q29_wouldYou29', req: 1, text: 'Would you consider ordering a package?', hint: '€119.99 per box for a year, or €139.99 per box for 3 months.', opts: YMN },
+    { type: 'text', name: 'q6_q6_textarea4', text: 'What was your favourite moment or detail?' },
+    { type: 'text', name: 'q7_q7_textarea5', text: 'What is the one thing we should improve?' },
+    { type: 'radio', name: 'q12_q12_radio10', text: 'May we quote you?', opts: ['Yes, with my first name', 'Yes, anonymously', 'No'] },
+    { type: 'line', name: 'q13_q13_fullname11[first]', req: 1, text: 'Your first name', onlyIf: ['q12_q12_radio10', 'Yes, with my first name'] },
+    { type: 'nums', name: 'q31_howLikely', req: 1, from: 0, to: 10, ends: ['Not at all likely', 'Extremely likely'], text: 'How likely are you to recommend us?' }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function chip(type, group, value, label, cls) {
+    const l = el('label', 'chip' + (cls ? ' ' + cls : '')), i = el('input');
+    i.type = type; i.name = group; i.value = value;
+    l.append(i, el('span', '', label)); return l;
+  }
+
+  Q.forEach((q, n) => {
+    const isText = q.type === 'text' || q.type === 'line';
+    const box = q.box = el(isText ? 'div' : 'fieldset', 'q');
+    const head = el(isText ? 'label' : 'legend', isText ? 'legend' : '', q.text);
+    if (q.req) { const s = el('span', 'star', ' *'); s.setAttribute('aria-hidden', 'true'); head.append(s); }
+    box.append(head);
+    if (q.hint) box.append(el('p', 'hint', q.hint));
+    const g = 'q' + n;
+    if (isText) {
+      const i = q.input = el(q.type === 'text' ? 'textarea' : 'input'), f = el('div', 'field');
+      i.id = g; head.htmlFor = g; i.maxLength = q.type === 'text' ? 2000 : 60;
+      if (q.req) i.setAttribute('aria-required', 'true');
+      if (q.type === 'line') { i.type = 'text'; i.autocomplete = 'given-name'; }
+      f.append(i); box.append(f);
+    } else if (q.type === 'nums') {
+      const w = el('div', 'nums');
+      for (let v = q.from; v <= q.to; v++) w.append(chip('radio', g, v, v));
+      if (q.from === 1 && q.to === 10) w.classList.add('ten');
+      if (q.to === 5) w.style.maxWidth = '360px';
+      const e = el('div', 'ends'); e.style.maxWidth = w.style.maxWidth; q.ends.forEach(t => e.append(el('span', '', t)));
+      box.append(w, e);
+    } else if (q.type === 'matrix') {
+      q.rows.forEach((r, ri) => {
+        const p = el('div', 'part'), s = el('div', 'scale'), id = g + 'r' + ri;
+        const name = el('span', '', r); name.id = id; s.setAttribute('role', 'radiogroup'); s.setAttribute('aria-labelledby', id);
+        for (let v = 1; v <= 5; v++) s.append(chip('radio', id, v - 1, v));
+        s.append(chip('radio', id, 5, "Didn't use", 'none'));
+        p.append(name, s); box.append(p);
+      });
+    } else {
+      const w = el('div', 'chips'), type = q.type === 'check' ? 'checkbox' : 'radio';
+      q.opts.forEach(o => w.append(chip(type, g, o, (q.show && q.show[o]) || o)));
+      box.append(w);
+      if (q.other) {
+        w.append(chip(type, g, 'other', 'Other'));
+        const f = el('div', 'field other hidden'), i = q.otherInput = el('input');
+        i.type = 'text'; i.maxLength = 300; i.placeholder = 'Tell us more'; i.setAttribute('aria-label', q.text + ' Other');
+        f.append(i); box.append(f);
+      }
+    }
+    const m = q.msg = el('p', 'msg hidden'); m.id = g + 'm'; box.append(m);
+    $('qs').append(box);
+  });
+
+  const picked = q => [...q.box.querySelectorAll('input:checked')].map(i => i.value);
+  const visible = q => !q.onlyIf || picked(Q.find(x => x.name === q.onlyIf[0])).includes(q.onlyIf[1]);
+  function problem(q) {
+    if (!visible(q)) return '';
+    if (q.input) return q.req && !q.input.value.trim() ? 'Please fill this in.' : '';
+    const v = picked(q);
+    if (q.type === 'matrix') return v.length < q.rows.length ? 'Please rate every part, or choose "Didn\'t use".' : '';
+    if (q.req && !v.length) return 'Please choose an answer.';
+    if (q.other && v.includes('other') && !q.otherInput.value.trim()) return 'Please tell us what you mean by "Other".';
+    return '';
+  }
+  function mark(q, text) { q.msg.textContent = text; q.msg.classList.toggle('hidden', !text); q.box.classList.toggle('bad', !!text); }
+  function refresh() {
+    Q.forEach(q => {
+      if (q.onlyIf) q.box.classList.toggle('hidden', !visible(q));
+      if (q.other) q.otherInput.parentNode.classList.toggle('hidden', !picked(q).includes('other'));
+      if (q.box.classList.contains('bad') && !problem(q)) mark(q, '');
+    });
+    if (!Q.some(q => q.box.classList.contains('bad'))) $('msg').classList.add('hidden');
+  }
+  $('f').addEventListener('change', refresh); $('f').addEventListener('input', refresh); refresh();
+
+  function answers() {
+    const d = new URLSearchParams();
+    d.append('formID', FORM); d.append('simple_spc', FORM + '-' + FORM); d.append('website', '');
+    Q.filter(visible).forEach(q => {
+      if (q.input) { if (q.input.value.trim()) d.append(q.name, q.input.value.trim()); return; }
+      const v = picked(q);
+      if (q.type === 'matrix') {
+        // JotForm itself sends this last value with a backslash in it; keep it the same.
+        v.forEach((c, r) => d.append(q.name + '[' + r + '][' + c + ']', c === '5' ? "Didn\\'t use" : String(+c + 1)));
+        d.append(q.name + '[colIds]', JSON.stringify(['0', '1', '2', '3', '4', '5']));
+        d.append(q.name + '[rowIds]', JSON.stringify(q.rows.map((x, i) => String(i))));
+        return;
+      }
+      v.forEach(x => {
+        if (q.type === 'check') d.append(x === 'other' ? q.name + '[other]' : q.name + '[]', x === 'other' ? q.otherInput.value.trim() : x);
+        else { d.append(q.name, x); if (x === 'other') d.append(q.name + '[other]', q.otherInput.value.trim()); }
+      });
+    });
+    return d;
+  }
+
+  const say = t => { $('msg').textContent = t; $('msg').classList.remove('hidden'); };
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    Q.forEach(q => mark(q, problem(q)));
+    const bad = Q.filter(q => q.box.classList.contains('bad'));
+    if (bad.length) {
+      say(bad.length === 1 ? 'One question still needs an answer.' : bad.length + ' questions still need an answer.');
+      bad[0].box.scrollIntoView({ block: 'start' });
+      const i = bad[0].box.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true });
+      return;
+    }
+    $('send').disabled = true; $('msg').classList.add('hidden');
+    try {
+      if (!$('website').value) await fetch('https://eu-submit.jotform.com/submit/' + FORM, { method: 'POST', mode: 'no-cors', body: answers() });
+      $('f').classList.add('hidden');
+      $('title').textContent = 'Thank you.';
+      $('intro').textContent = 'Your answers help us make the next pause even better. Elly & Pavel';
+      window.scrollTo(0, 0); $('title').focus({ preventScroll: true });
+    } catch (err) {
+      $('send').disabled = false;
+      say('Sending did not work. Your answers are still here, so please check your connection and try again.');
+    }
+  });
+})();
+</script>
+</body>
+</html>
