@@ -35,7 +35,7 @@
   .part .scale{display:flex;gap:6px}
   .part .chip{justify-content:center;min-width:44px;padding:8px 10px}
   .part .chip.none{font-size:13px;white-space:nowrap}
-  @media (max-width:680px){.part{grid-template-columns:1fr}.part .scale{justify-content:space-between}.part .chip{flex:1 1 0;min-width:0;padding:8px 2px}.part .chip.none{flex:0 0 auto;padding:8px 10px}}
+  @media (max-width:680px){.part{grid-template-columns:1fr}.part .scale{justify-content:space-between}.part .chip{flex:1 1 0;min-width:0;padding:8px 2px}.part .chip.none{flex:0 0 auto;padding:8px 8px}}
   .q .field textarea{min-height:84px;border:1px solid var(--line);padding:14px}
   .other{margin-top:16px;max-width:460px}
   .q.bad legend,.q.bad .legend{color:var(--err)}
@@ -131,7 +131,7 @@
         const p = el('div', 'part'), s = el('div', 'scale'), id = g + 'r' + ri;
         const name = el('span', '', r); name.id = id; s.setAttribute('role', 'radiogroup'); s.setAttribute('aria-labelledby', id);
         for (let v = 1; v <= 5; v++) s.append(chip('radio', id, v - 1, v));
-        s.append(chip('radio', id, 5, "Didn't use", 'none'));
+        s.append(chip('radio', id, 5, 'Not applicable', 'none'));
         p.append(name, s); box.append(p);
       });
     } else {
@@ -154,7 +154,7 @@
   function problem(q) {
     if (q.input) return needed(q) && !q.input.value.trim() ? (q.reqIf ? 'Please add your first name, so we can quote you by name.' : 'Please fill this in.') : '';
     const v = picked(q);
-    if (q.type === 'matrix') return v.length < q.rows.length ? 'Please rate every part, or choose "Didn\'t use".' : '';
+    if (q.type === 'matrix') return v.length < q.rows.length ? 'Please rate every part, or choose "Not applicable".' : '';
     if (q.req && !v.length) return 'Please choose an answer.';
     if (q.other && v.includes('other') && !q.otherInput.value.trim()) return 'Please tell us what you mean by "Other".';
     return '';
@@ -176,7 +176,7 @@
       if (q.input) { if (q.input.value.trim()) d.append(q.name, q.input.value.trim()); return; }
       const v = picked(q);
       if (q.type === 'matrix') {
-        // JotForm itself sends this last value with a backslash in it; keep it the same.
+        // JotForm itself sends this last value with a backslash in it; keep it the same. On our page the label is "Not applicable".
         v.forEach((c, r) => d.append(q.name + '[' + r + '][' + c + ']', c === '5' ? "Didn\\'t use" : String(+c + 1)));
         d.append(q.name + '[colIds]', JSON.stringify(['0', '1', '2', '3', '4', '5']));
         d.append(q.name + '[rowIds]', JSON.stringify(q.rows.map((x, i) => String(i))));
