@@ -81,11 +81,12 @@
     { type: 'radio', name: 'q21_imagineYour', req: 1, other: 1, text: 'Would a QR card instead of the leaflet be better or worse?', opts: ['Much better', 'A bit better', 'No difference', 'A bit worse', 'Much worse'] },
     { type: 'radio', name: 'q4_q4_radio2', req: 1, text: 'Were the bites preparations clear?', opts: ['Yes', 'Mostly', 'No'] },
     { type: 'text', name: 'q26_whichBite26', req: 1, text: 'Which bite was your favourite?' },
-    { type: 'nums', name: 'q36_howDid', from: 1, to: 5, ends: ['Not good', 'Excellent'], text: 'How did you find the food?' },
     // JotForm also has q37_howDid37, which asks the amount of food a second time. It is left out here on purpose.
     { type: 'nums', name: 'q34_howWas34', from: 1, to: 5, ends: ['Too little', 'Just right', 'Too much'], text: 'How was the amount of food?' },
     { type: 'radio', name: 'q35_whichBottle', text: 'Which bottle did you have?', opts: ['standard', 'alcohol free'], show: { standard: 'Champagne', 'alcohol free': 'Alcohol-free' } },
-    { type: 'radio', name: 'q30_howWas', other: 1, text: 'How was the sweetness of the bubbles?', opts: ['Loved the taste', 'Enjoyed the flavour', 'The sweetness was just right', 'It was too sweet', 'It wasn’t sweet enough', 'The taste wasn’t for me'] },
+    { type: 'nums', name: 'q36_howDid', from: 1, to: 5, ends: ['Not good', 'Excellent'], text: 'How did you find the bubbles?' },
+    // In JotForm this one is also called "How did you find the bubbles?". Renamed here so the same question does not show twice.
+    { type: 'radio', name: 'q30_howWas', other: 1, text: 'Which statement fits the bubbles best?', opts: ['Loved the taste', 'Enjoyed the flavour', 'The sweetness was just right', 'It was too sweet', 'It wasn’t sweet enough', 'The taste wasn’t for me'] },
     { type: 'radio', name: 'q18_didYou', req: 1, text: 'Did you scan the music QR code?', opts: ['Yes', "I tried, but it didn't work", "No, I didn't want to use my phone", "No, I wasn't interested in the music", "I didn't notice it"] },
     { type: 'check', name: 'q23_whichStatements', req: 1, other: 1, text: 'Which statements describe your music experience?', hint: 'Choose all that apply.', opts: ['I enjoyed having music as part of the experience', 'The music added to the atmosphere', 'The music was easy to access using the QR code', 'I tried to access the music but had trouble', 'I did not use or listen to the music', 'The music was not to my taste', 'I would have preferred a different music selection'] },
     { type: 'nums', name: 'q41_howDoes', req: 1, from: 1, to: 5, ends: ['Too low', 'Just right', 'Too high'], text: 'How does €169.99 feel?' },
