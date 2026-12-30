@@ -28,7 +28,8 @@
   .chip:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
   .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:8px;max-width:640px}
   .nums .chip{justify-content:center;padding:10px 0}
-  @media (max-width:560px){.nums.ten{grid-template-columns:repeat(5,1fr)}}
+  .nums.long{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  @media (max-width:560px){.nums.long{gap:0}.nums.long .chip{min-height:50px;min-width:0}.nums.long .chip + .chip{margin-left:-1px}.nums.long .chip:has(input:checked),.nums.long .chip:has(input:focus-visible){z-index:1}}
   .ends{display:flex;justify-content:space-between;gap:20px;max-width:640px;margin:10px 0 0;font-size:14px;color:var(--soft)}
   .part{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;padding:14px 0;border-top:1px solid rgba(250,246,238,.16)}
   .part .scale{display:flex;gap:6px}
@@ -121,7 +122,7 @@
     } else if (q.type === 'nums') {
       const w = el('div', 'nums');
       for (let v = q.from; v <= q.to; v++) w.append(chip('radio', g, v, v));
-      if (q.from === 1 && q.to === 10) w.classList.add('ten');
+      if (q.to === 10) w.classList.add('long');
       if (q.to === 5) w.style.maxWidth = '360px';
       const e = el('div', 'ends'); e.style.maxWidth = w.style.maxWidth; q.ends.forEach(t => e.append(el('span', '', t)));
       box.append(w, e);
