@@ -91,8 +91,8 @@
     { type: 'radio', name: 'q29_wouldYou29', req: 1, text: 'Would you consider ordering a package?', hint: '€119.99 per box for a year, or €139.99 per box for 3 months.', opts: YMN },
     { type: 'text', name: 'q6_q6_textarea4', text: 'What was your favourite moment or detail?' },
     { type: 'text', name: 'q7_q7_textarea5', text: 'What is the one thing we should improve?' },
+    { type: 'line', name: 'q13_q13_fullname11[first]', text: 'Your first name', hint: 'Only if you feel like sharing.', reqIf: ['q12_q12_radio10', 'Yes, with my first name'] },
     { type: 'radio', name: 'q12_q12_radio10', text: 'May we quote you?', opts: ['Yes, with my first name', 'Yes, anonymously', 'No'] },
-    { type: 'line', name: 'q13_q13_fullname11[first]', req: 1, text: 'Your first name', onlyIf: ['q12_q12_radio10', 'Yes, with my first name'] },
     { type: 'nums', name: 'q31_howLikely', req: 1, from: 0, to: 10, ends: ['Not at all likely', 'Extremely likely'], text: 'How likely are you to recommend us?' }
   ];
 
@@ -149,10 +149,9 @@
   });
 
   const picked = q => [...q.box.querySelectorAll('input:checked')].map(i => i.value);
-  const visible = q => !q.onlyIf || picked(Q.find(x => x.name === q.onlyIf[0])).includes(q.onlyIf[1]);
+  const needed = q => q.req || (q.reqIf && picked(Q.find(x => x.name === q.reqIf[0])).includes(q.reqIf[1]));
   function problem(q) {
-    if (!visible(q)) return '';
-    if (q.input) return q.req && !q.input.value.trim() ? 'Please fill this in.' : '';
+    if (q.input) return needed(q) && !q.input.value.trim() ? (q.reqIf ? 'Please add your first name, so we can quote you by name.' : 'Please fill this in.') : '';
     const v = picked(q);
     if (q.type === 'matrix') return v.length < q.rows.length ? 'Please rate every part, or choose "Didn\'t use".' : '';
     if (q.req && !v.length) return 'Please choose an answer.';
@@ -162,7 +161,6 @@
   function mark(q, text) { q.msg.textContent = text; q.msg.classList.toggle('hidden', !text); q.box.classList.toggle('bad', !!text); }
   function refresh() {
     Q.forEach(q => {
-      if (q.onlyIf) q.box.classList.toggle('hidden', !visible(q));
       if (q.other) q.otherInput.parentNode.classList.toggle('hidden', !picked(q).includes('other'));
       if (q.box.classList.contains('bad') && !problem(q)) mark(q, '');
     });
@@ -173,7 +171,7 @@
   function answers() {
     const d = new URLSearchParams();
     d.append('formID', FORM); d.append('simple_spc', FORM + '-' + FORM); d.append('website', '');
-    Q.filter(visible).forEach(q => {
+    Q.forEach(q => {
       if (q.input) { if (q.input.value.trim()) d.append(q.name, q.input.value.trim()); return; }
       const v = picked(q);
       if (q.type === 'matrix') {
