@@ -223,7 +223,7 @@
       if (!$('website').value) await fetch('https://eu-submit.jotform.com/submit/' + FORM, { method: 'POST', mode: 'no-cors', body: answers() });
       $('f').classList.add('hidden');
       $('title').textContent = 'Thank you.';
-      $('intro').textContent = 'Your answers help us make the next pause even better. Elly & Pavel';
+      $('intro').textContent = 'Your answers help us make the next pause even better. Elitsa & Pavel';
       window.scrollTo(0, 0); $('title').focus({ preventScroll: true });
     } catch (err) {
       $('send').disabled = false;
